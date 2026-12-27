@@ -22,102 +22,81 @@
 /* La taille optique est fixée à 72 : les mesures restent les mêmes à tous les corps. */
 .heros .mot { margin: 0 0 -.1225em; padding-top: .1225em; font: 400 var(--corps)/.715 var(--serif); font-optical-sizing: none; font-variation-settings: "opsz" 72; letter-spacing: -.012em; white-space: nowrap; color: var(--os); transform: translateX(.011em); }
 .heros-question { margin: clamp(28px, 4.4vh, 44px) 0 0; font: italic 400 clamp(1.375rem, calc(var(--corps) * .18), 2.375rem)/1.2 var(--serif); letter-spacing: -.012em; color: var(--os); }
-.heros-defiler { display: none; position: absolute; z-index: 1; right: var(--bord); bottom: 24px; margin: 0; align-items: flex-end; gap: 12px; font: 500 13px/1 var(--sans); color: var(--muted); opacity: var(--note, 1); }
+.heros-defiler { display: none; position: absolute; z-index: 1; right: var(--bord); bottom: 24px; margin: 0; padding: 6px 0 6px 12px; border: 0; background: none; cursor: pointer; align-items: flex-end; gap: 12px; font: 500 13px/1 var(--sans); color: var(--muted); opacity: var(--note, 1); }
+.heros-defiler:hover, .heros-defiler:focus-visible { color: var(--accent); }
 .heros-defiler span { display: block; width: 1px; height: 40px; background: linear-gradient(var(--os), rgba(236, 232, 222, 0)); transform-origin: top; animation: descend 2.4s cubic-bezier(.5, 0, .2, 1) infinite; }
 @keyframes descend { 0% { transform: scaleY(0); opacity: 1; } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
-/* Les schémas de l'accueil : leurs étiquettes gardent 12,5 px à l'écran, quelle que soit la
-   taille du dessin (--zoom : largeur du viewBox sur largeur affichée, posé par accueil.js). */
-.accueil .dessin .nom { font-size: calc(12.5px * var(--zoom, 1)); }
-.accueil .dessin .nom.clair { fill: var(--fg); }
-.accueil .dessin .nom.or { fill: var(--accent); }
-.accueil .dessin .gras { stroke-width: 2.6; }
-
-/* Le schéma de la scène n'existe qu'avec le mouvement. Chaque élément y entre au défilement :
-   les traits se dessinent (.trace), le reste apparaît (accueil.js règle leur opacité). */
-.scene { display: none; position: absolute; z-index: 1; opacity: var(--scene, 0); }
-.d-scene .trace { stroke-dasharray: 1 1.05; stroke-dashoffset: 1.02; }
-.d-scene .a, .d-scene > g:not(#scene-courbe), .d-scene .sang-legende { opacity: 0; }
-#scene-courbe { transform-origin: 300px 240px; }
-.d-scene .goutte { stroke-width: 2.2; }
-.k-mito ellipse { stroke-width: 1.6; }
-#k-adn { stroke-width: 1.4; }
-.cellule .corps { stroke-width: 1.5; }
-.cellule .noyau { stroke-width: 1.2; }
-/* Naïf : un contour. Mémoire : plein, son noyau de la couleur du fond. */
-.cellule.memoire .corps { fill: currentColor; }
-.cellule.memoire .noyau { fill: var(--fond-dessin); stroke: none; }
-/* La goutte que l'expérience mesurera : en pointillé, avec son point d'interrogation. */
-.m-question { font: 400 88px/1 var(--serif); fill: var(--accent); stroke: none; }
-
-/* ---------- Les temps : une phrase, puis ce qui la prouve. Sans mouvement ou sans script, ils se
-   lisent l'un sous l'autre, sur la nuit. */
+/* Chaque passage garde son texte et son dessin ensemble. Hors animation, ils se lisent
+   directement dans cet ordre, même si le script ne se charge pas. */
 .recit { padding: clamp(72px, 12vh, 128px) var(--gouttiere); }
 .temps-liste { list-style: none; margin: 0 auto; padding: 0; max-width: var(--largeur); display: grid; row-gap: clamp(64px, 11vh, 120px); }
-.accueil h2 { font-weight: 400; }
+.temps:not(.final) { display: grid; align-items: center; gap: 24px; }
 .temps h2 { margin: 0; max-width: 13em; font: 400 clamp(2rem, 3.5vw, 3.375rem)/1.06 var(--serif); letter-spacing: -.032em; text-wrap: balance; color: var(--os); }
-.temps p { margin: clamp(16px, 2.8vh, 28px) 0 0; max-width: 28rem; font: 17px/1.6 var(--sans); color: var(--muted); }
-.temps p a { color: var(--os); text-underline-offset: .18em; text-decoration-thickness: 1px; }
-.temps p bdi { color: var(--os); font-weight: 500; }
-/* L'appel, dernier temps : le cri en grand, ce que l'on demande, et l'adresse en or, seule action
-   de la page. Ni bouton ni filet. */
+.temps p { margin: clamp(16px, 2.8vh, 28px) 0 0; max-width: 28rem; font: 17px/1.6 var(--sans); color: var(--muted); text-wrap: pretty; }
+.scene { width: 100%; max-width: min(42rem, var(--ecran)); justify-self: center; }
+.d-scene { stroke-width: 1.9; }
+.d-scene .nom { font: 500 calc(12.5px * var(--zoom, 1)) var(--sans); fill: var(--os); }
+.d-scene .monogramme { font: 400 126px var(--serif); fill: var(--or); stroke: none; }
+.d-scene .dispersion path { stroke-dasharray: 9 10 2 17 20 7 3 12; }
+@media (min-width: 900px) and (orientation: landscape) {
+  .temps:not(.final) { grid-template-columns: 36% 60%; gap: 4%; }
+  .scene { justify-self: end; max-width: var(--ecran); }
+}
+
+/* L'adresse en or reste au premier plan. La note renvoie aux travaux sur le protocole. */
+.temps.final { text-align: center; }
 .temps.final h2 { max-width: none; font-size: clamp(3rem, 8.5vw, 7.5rem); line-height: .98; letter-spacing: -.045em; }
-.temps.final p { max-width: 30rem; }
+.temps.final p { max-width: 30rem; margin-inline: auto; }
 .temps.final .appel-adresse { margin-top: clamp(20px, 3.4vh, 32px); font: 400 clamp(1.5rem, 2.6vw, 2.25rem)/1.1 var(--serif); letter-spacing: -.02em; }
 .temps.final .appel-adresse a { color: var(--accent); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
 .temps.final .appel-adresse a:hover { background-size: 100% 1px; }
+.temps.final .statut { max-width: 23rem; margin-top: clamp(28px, 6vh, 60px); font: 400 13px/1.5 var(--sans); text-wrap: balance; }
+.temps.final .statut a { display: block; width: fit-content; margin: 6px auto 0; padding-block: 4px; color: var(--os); text-underline-offset: .25em; }
+.temps.final .statut a:hover { color: var(--accent); }
 
-/* Avec le mouvement : une scène épinglée, plus longue que l'écran. Sa hauteur, en écrans : 0,55
-   avant le premier temps, 1,15 par temps (appel compris, --temps), puis un dixième de pause
-   après le dernier cran (mêmes nombres que DEBUT et PAS, accueil.js). */
-@media (prefers-reduced-motion: no-preference) {
-  .js .heros { height: calc((1.42 + var(--temps, 0) * 1.15) * var(--ecran)); }
-  .js .scene { display: block; }
-  .js .heros-defiler { display: flex; }
-  /* Les temps se posent sur la scène épinglée, un à la fois. accueil.js donne à chacun trois
-     avancées de 0 à 1 : --n (la phrase monte), --o (sa preuve), --s (le temps s'efface). */
-  .js .recit { position: fixed; z-index: 1; inset: 0; padding: 0; background: none; visibility: hidden; pointer-events: none; }
-  .js .temps-liste { position: absolute; inset: 0; max-width: none; display: block; }
-  .js .temps { position: absolute; left: var(--bord); opacity: calc(1 - var(--s, 0)); visibility: hidden; }
-  .js .temps.actif { visibility: inherit; pointer-events: auto; }
-  .js .temps h2 { opacity: var(--n, 0); transform: translateY(calc((1 - var(--n, 0)) * .3em)); }
-  .js .temps p { opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 14px)); }
-  /* L'appel, seul au milieu de l'écran, sur toute la grille. */
-  .js .temps.final { right: var(--bord); width: auto; top: 50%; text-align: center; transform: translateY(-50%); }
-  .js .temps.final h2, .js .temps.final p { margin-inline: auto; }
+/* Un cran par passage. Les positions des crans servent aussi au script pour synchroniser
+   le dessin et la lecture. Le dernier cran laisse le temps à l'appel de rejoindre le pied. */
+html.recit-anime { scroll-snap-type: y mandatory; scroll-behavior: auto; }
+.recit-anime .heros { --pas: clamp(200px, calc(.24 * var(--ecran)), 228px); height: calc(var(--ecran) + (var(--temps) + .1) * var(--pas)); }
+.recit-anime .heros-defiler { display: flex; }
+/* L'accroche du titre doit être un point. Une zone haute de tout le récit autorise
+   le navigateur à s'arrêter entre deux passages, au milieu du fondu. */
+.recit-anime .heros::before, .recit-anime .cran { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
+.recit-anime .heros::before { content: ""; top: 0; }
+.recit-anime .cran { top: calc((var(--k) + 1) * var(--pas)); }
+.recit-anime .pied-site { scroll-snap-align: end; }
+.recit-anime .recit { position: fixed; z-index: 1; inset: 0; padding: 0 var(--bord); background: none; pointer-events: none; }
+.recit-anime .temps-liste { position: relative; display: block; height: var(--ecran); }
+.recit-anime .temps { position: absolute; inset: 0; opacity: var(--visible, 0); }
+.recit-anime .temps.actif { pointer-events: auto; }
+/* Quand le pied occupe la majeure partie de l'écran, le texte remonte avec lui. */
+.recit-anime .temps.final { top: auto; bottom: var(--pied-visible, 0px); height: calc(100% - var(--pied-visible, 0px)); min-height: max-content; padding-block: 24px; display: flex; flex-direction: column; justify-content: center; }
+.recit-anime .temps h2 { transform: translateY(calc((1 - var(--titre, 0)) * .3em)); }
+.recit-anime .temps p { opacity: var(--texte, 0); transform: translateY(calc((1 - var(--texte, 0)) * 14px)); }
+.recit-anime .propos { transform: translateY(calc(var(--sortie, 0) * -5vh)); }
+.recit-anime .scene { visibility: hidden; }
+.recit-anime .actif .scene { visibility: visible; }
+.recit-anime .d-scene path[pathLength] { stroke-dasharray: 1 1.05; stroke-dashoffset: calc(1.02 - 1.02 * var(--trait, 0)); }
+.recit-anime .d-scene .or, .recit-anime .d-scene .or-plein { opacity: var(--or-visible, 0); }
+.recit-anime .d-scene .detail { opacity: var(--detail, 0); }
 
-  /* Écran large : la phrase à gauche (36 % de la grille), le schéma à droite (60 %), centrés en
-     hauteur. Le schéma fait 4 sur 3 et jamais plus de 75 % de la hauteur. */
-  @media (min-width: 900px) and (orientation: landscape) {
-    .js .temps { top: 50%; width: calc(var(--grille) * .36); transform: translateY(calc(-50% - var(--s, 0) * 5vh)); }
-    .scene { right: var(--bord); top: 50%; width: min(calc(var(--grille) * .6), var(--ecran)); transform: translateY(-50%); }
-  }
-  /* Écran étroit ou en hauteur : la phrase en haut ; le schéma au milieu de la place que laisse le
-     plus long des temps (--texte-bas, mesuré par accueil.js), à 4 sur 3, sans jamais la dépasser. */
-  @media not all and (min-width: 900px) and (orientation: landscape) {
-    .js .temps { top: clamp(84px, 12vh, 128px); right: var(--bord); transform: translateY(calc(var(--s, 0) * -5vh)); }
-    .js .temps h2 { font-size: clamp(1.75rem, 7.6vw, 2.75rem); }
-    .js .temps p { margin-top: 14px; font-size: 16px; line-height: 1.55; }
-    .js .temps.final h2 { font-size: clamp(3rem, 13vw, 6rem); }
-    .scene { left: 50%; top: calc((var(--texte-bas, 40%) + 100%) / 2); width: min(var(--grille), calc((var(--ecran) - var(--texte-bas, 40%) - 40px) * 4 / 3)); transform: translate(-50%, -50%); }
-  }
-  /* Téléphone bas (moins de 700 px de haut) : un peu moins de texte, pour laisser au schéma sa place. */
-  @media not all and (min-width: 900px) and (orientation: landscape) {
-    @media (max-height: 700px) {
-      .js .temps { top: 76px; }
-      .js .temps h2 { font-size: clamp(1.5rem, 6.6vw, 2.25rem); }
-      .js .temps p { margin-top: 10px; font-size: 15px; line-height: 1.5; }
-    }
-  }
+@media (max-height: 740px) {
+  .temps.final h2 { font-size: min(8.5vw, 11vh); }
+  .temps.final .statut { margin-top: 24px; }
 }
 
-/* ---------- Un défilement, un écran. Le défilement s'arrête au premier écran, à chaque temps de la
-   scène, là où il est entièrement montré (un cran : DEBUT + PAS × (temps + 0,8) écrans, mêmes
-   nombres qu'accueil.js), puis au pied de page. scroll-snap-stop interdit de sauter un temps d'un
-   seul geste. Sans script ou en mouvement réduit, la page défile librement. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js { scroll-snap-type: y mandatory; }
-  .js .heros, .js .cran { scroll-snap-align: start; scroll-snap-stop: always; }
-  .js .cran { position: absolute; left: 0; top: calc((0.55 + 1.15 * (var(--k) + 0.8)) * var(--ecran)); width: 1px; height: 1px; pointer-events: none; }
-  .js .arrivee .pied-site { scroll-snap-align: end; }
+/* En hauteur, le cadre de l'image est exactement la place laissée sous le texte.
+   Le viewBox du dessin le centre à l'intérieur sans le déformer. */
+@media not all and (min-width: 900px) and (orientation: landscape) {
+  .recit-anime .temps:not(.final) { padding: clamp(84px, 12vh, 128px) 0 24px; grid-template-rows: auto minmax(0, 1fr); align-items: start; }
+  .recit-anime .scene, .recit-anime .d-scene { height: 100%; min-height: 0; }
+  .temps h2 { font-size: clamp(1.75rem, 7.6vw, 2.75rem); }
+  .temps p { margin-top: 14px; font-size: 16px; line-height: 1.55; }
+  .temps.final h2 { font-size: clamp(2.375rem, 12.5vw, 6rem); }
+  @media (max-height: 700px) {
+    .recit-anime .temps:not(.final) { padding: 76px 0 12px; gap: 12px; }
+    .temps h2 { font-size: clamp(1.5rem, 6.6vw, 2.25rem); }
+    .temps p { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+  }
 }

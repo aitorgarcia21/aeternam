@@ -57,213 +57,266 @@ def t(d: str, classe: str = '', delai: float = 0.0) -> str:
     return f'<path class="t{" " + classe if classe else ""}" pathLength="1" d="{d}"{style}/>'
 
 
-# ------------------------------------------------------------------ la scène de l'accueil
-# Le risque de mourir selon l'âge, hors échelle : y = (e^(k·u) − 1) / (e^K − 1), u de 0 à 1.
-# K = 4,2 : la courbe d'aujourd'hui, qui monte de plus en plus vite. Retarder la décale de
-# SCENE_DECALE vers la droite ; ralentir fait descendre k vers SCENE_K_FIN. site/accueil/accueil.js
-# refait ces tracés au défilement, avec les mêmes nombres.
-SCENE_X0, SCENE_X1, SCENE_BAS, SCENE_HAUT = 64, 530, 410, 70
-SCENE_K, SCENE_K_FIN, SCENE_DECALE = 4.2, 2.6, 88
+# ------------------------------------------------------------------ le protocole, à l'accueil
+# Un passage, une illustration. Les traits ivoire précèdent les détails en or (accueil.js).
+# Les cinq motifs de la vue d'ensemble se retrouvent dans le même ordre dans le récit.
 
 
-def risque(u: float, k: float = SCENE_K) -> float:
-    return SCENE_BAS - (SCENE_BAS - SCENE_HAUT) * (math.exp(k * u) - 1) / (math.exp(SCENE_K) - 1)
+def _points(points, rayon: float, classe: str = 'plein') -> str:
+    return ''.join(f'<circle class="{classe}" cx="{n(x)}" cy="{n(y)}" r="{n(rayon)}"/>' for x, y in points)
 
 
-def courbe_risque(k: float = SCENE_K, decale: float = 0.0, pas: int = 80) -> str:
-    longueur = SCENE_X1 - SCENE_X0
-    fin = (longueur - decale) / longueur
-    return chemin([(SCENE_X0, SCENE_BAS)] + [(SCENE_X0 + decale + longueur * fin * i / pas, risque(fin * i / pas, k))
-                                             for i in range(pas + 1)])
+def _coeur() -> str:
+    """Le cœur vu de face. Les coronaires suivent les sillons des ventricules."""
+    return '''
+<g transform="translate(2 -1) rotate(-6 320 240)">
+    <g class="gras">
+        <path d="M253 171 C235 128 242 87 275 74 L269 40 Q279 33 292 37 L303 66
+            L320 65 L324 32 Q337 29 346 36 L344 67 L362 74 L381 46 Q394 48 399 60
+            L382 87 Q402 104 403 132 M300 162 Q294 123 320 119 Q345 116 351 149"/>
+        <path d="M208 165 Q210 127 200 88 Q216 76 241 83 L248 112
+            M214 165 C158 171 151 230 180 272 M211 166 C244 155 258 174 266 187
+            C274 202 303 188 295 213 Q284 245 245 237 Q225 237 202 253"/>
+        <path d="M296 202 C307 144 353 128 416 128 L450 131 Q454 149 445 167
+            C387 161 355 183 341 218 M366 186 C389 160 425 178 426 199
+            Q417 210 408 221 Q377 201 356 229 L342 225"/>
+        <path d="M213 248 C173 260 155 292 184 337 C210 379 287 401 361 426
+            C395 438 425 451 445 419 C474 373 476 265 413 215"/>
+        <path d="M305 224 C357 229 372 277 369 321 Q365 382 401 425"/>
+    </g>
+    <path d="M200 88 Q226 92 241 83 M269 40 Q280 43 292 37 M324 32 Q335 40 346 36
+        M381 46 Q387 58 399 60 M450 131 Q437 146 445 167
+        M401 126 L419 92 Q434 94 440 105 L430 129 M425 201 L460 198 Q468 212 462 224 L431 231
+        M235 375 L229 396 Q211 401 194 392 L201 357"/>
+    <g class="pale fin">
+        <path d="M258 152 Q241 83 317 74 M339 77 Q380 80 392 119 M272 144 Q268 112 291 102
+            M215 106 Q221 138 218 151 M221 169 Q173 185 178 224 M224 219 Q260 232 276 214
+            M307 203 C323 158 358 139 416 139 M322 203 Q332 174 353 162
+            M399 183 Q413 186 416 197 M368 210 Q380 197 401 204"/>
+        <path d="M196 268 C154 306 212 362 271 381 M188 294 Q182 325 229 352
+            M219 331 Q250 366 314 387 M280 377 Q314 388 342 405
+            M435 266 Q466 328 443 392 M447 335 Q452 366 441 382 M395 415 Q415 445 438 409
+            M397 318 Q390 359 407 388 M319 251 Q350 264 352 319 M256 253 Q291 249 308 233"/>
+    </g>
+    <g class="or">
+        <path class="gras" d="M315 207 C328 221 361 231 371 260 C388 310 362 358 417 422
+            M337 224 Q368 241 395 234 T444 255 M288 223 C260 270 219 231 185 284
+            C172 304 196 326 207 332"/>
+        <path d="M374 269 C386 256 402 268 416 284 L449 314 M395 268 Q417 262 429 268
+            M377 310 C384 302 403 316 406 331 Q411 353 427 360 M403 323 Q426 333 432 349
+            M384 365 Q396 368 408 388 L415 407 M368 255 Q356 265 330 260 T287 271
+            M341 262 Q320 281 303 281 M377 299 Q361 298 350 321 T306 343
+            M350 321 Q343 342 329 348 M380 337 Q365 359 350 362 L339 376
+            M389 381 Q380 397 365 399 M236 249 Q217 270 230 291 T249 333
+            M224 269 Q233 287 259 290 Q276 291 290 304 M198 267 Q193 291 203 300"/>
+        <path class="fin" d="M410 277 L413 302 L426 318 M358 311 Q341 299 315 314
+            M341 369 L324 369 M268 292 L277 313 L290 321 M234 298 L229 314
+            M360 360 L358 382 M417 355 L424 377 M380 235 Q408 239 420 252"/>
+    </g>
+</g>'''
 
 
-def _cellules(cx: float, cy: float, memoires: int, graine: int, nombre: int = 14, rayon: float = 92,
-              r: float = 15, ecart: float = 38) -> str:
-    """Des lymphocytes dans une goutte : les premiers tirés sont « mémoire » (pleins)."""
-    hasard = random.Random(graine)
-    places: list[tuple[float, float]] = []
-    for _ in range(100_000):
-        if len(places) == nombre:
-            break
-        d, a = rayon * math.sqrt(hasard.random()), hasard.uniform(0, 2 * math.pi)
-        x, y = cx + d * math.cos(a), cy + d * math.sin(a)
-        if all(math.hypot(x - u, y - v) > ecart for u, v in places):
-            places.append((x, y))
+def _cellule(x: float, y: float, r: float, angle: int) -> str:
+    """Une cellule saine, son noyau et quelques fragments de son contour intérieur."""
+    return f'''<g transform="translate({x} {y}) rotate({angle}) scale({n(r / 60)})">
+<path d="M-53 -22 C-45 -53 -13 -64 18 -53 C50 -43 65 -9 55 21
+         C45 52 15 62 -16 54 C-47 46 -66 12 -53 -22 Z"/>
+<path class="fin pale" d="M-46 -17 Q-39 -45 -11 -47 M15 47 Q38 43 47 20"/>
+<circle cx="-3" cy="3" r="20" class="detail"/>
+<circle cx="3" cy="-2" r="6" class="plein detail"/>
+<g class="detail">{_points([(22, -27), (32, -20), (-31, 19), (25, 16)], 1.8)}</g></g>'''
+
+
+def _tissu(tri: bool) -> str:
+    """Même tissu sur les deux planches. La cellule centrale se fragmente à la seconde."""
+    voisines = ''.join(_cellule(*c) for c in [
+        (183, 122, 59, 13), (329, 81, 46, 112), (472, 120, 63, 180),
+        (522, 255, 54, 41), (450, 366, 66, -34), (289, 402, 47, 22),
+        (157, 346, 58, 140), (110, 228, 51, 267)])
+    contour = ('M-100 -15 C-118 -76 -60 -67 -35 -90 C-6 -117 35 -77 60 -74 '
+               'C103 -68 87 -37 102 -13 C129 35 89 34 78 65 C64 101 28 75 4 94 '
+               'C-26 115 -46 79 -82 74 C-122 68 -89 24 -100 -15 Z')
+    if tri:
+        hasard = random.Random(37)
+        poussiere = []
+        for i in range(90):
+            a, r = hasard.uniform(0, math.tau), 103 * math.sqrt(hasard.random())
+            x, y = r * math.cos(a), r * math.sin(a)
+            if x * x + y * y > 38 ** 2:
+                poussiere.append(_points([(x, y)], hasard.uniform(.9, 3.4), 'or-plein'))
+        coeur = f'''<g class="dispersion"><path d="{contour}"/></g>
+<g class="detail">{''.join(poussiere)}</g>'''
     else:
-        raise ValueError(f'goutte trop petite pour {nombre} cellules (graine {graine})')
-    k = r / 15
-    return ''.join(
-        f'<g class="cellule a{" memoire" if i < memoires else ""}">'
-        f'<circle class="corps" cx="{n(x)}" cy="{n(y)}" r="{n(r)}"/><circle class="noyau" cx="{n(x + 2 * k)}" cy="{n(y - k)}" r="{n(5.5 * k)}"/></g>'
-        for i, (x, y) in enumerate(places))
+        rais = ''.join(f'<path transform="rotate({a})" d="M0 -108 l-4 -5 7 -5 -3 -6"/>'
+                       for a in range(20, 380, 45))
+        coeur = f'''<path class="gras" d="{contour}"/>
+<path d="M-42 -7 C-44 -52 -11 -28 6 -39 C31 -50 53 -21 38 1 C25 19 43 35 15 42
+         C-9 49 -46 26 -42 -7 Z M-29 3 Q-25 23 -6 28"/>
+<g class="detail">{_points([(-10, -12), (16, 5), (9, -15)], 5, 'or-plein')}
+{_points([(32, -58), (-58, 25), (-61, 40), (0, 61), (-49, -42), (73, 8), (57, -22)], 3, 'or-plein')}</g>
+<g class="fin">{rais}</g>'''
+    return f'{voisines}<g class="or" transform="translate(320 239)">{coeur}</g>'
 
 
-def _membrane(cx: float, cy: float, rx: float, ry: float, pas: int = 120) -> str:
-    """Le contour d'une cellule : une ellipse un peu irrégulière, comme tracée à la main."""
-    points = []
-    for i in range(pas):
-        a = 2 * math.pi * i / pas
-        f = 1 + .035 * math.sin(3 * a + .4) + .025 * math.cos(5 * a + 1.3) + .015 * math.sin(7 * a)
-        points.append((cx + rx * f * math.cos(a), cy + ry * f * math.sin(a)))
-    return chemin(points, True)
+def _ensemble() -> str:
+    """Les cinq actions autour du signe Æ, reliées par un seul fil."""
+    signes = (
+        '<circle cx="-15" cy="-6" r="16"/><circle cx="17" cy="-15" r="11"/><circle cx="12" cy="14" r="14"/>'
+        + _points([(-16, -5), (17, -15), (10, 13)], 3, 'or-plein'),
+        '<path d="M-32 8 C-5 38 3 -39 31 -9 M-10 30 C-39 6 36 -1 9 -30"/>'
+        '<path class="or" d="M-20 9 L-10 19 M-13 6 L-7 12 M6 -13 L12 -7 M9 -20 L19 -10"/>',
+        '<path d="M-26 -21 Q-7 -16 -3 2 L-2 28 M-19 -30 Q-2 -25 4 -11 Q12 -23 23 -26 '
+        'M30 -17 Q10 -10 10 5 L11 28"/><path class="or" d="M4 23 Q2 -10 23 -19"/>',
+        '<path d="M0 -28 Q12 -19 25 -17 C26 4 21 18 0 30 C-21 18 -25 4 -25 -17 Q-12 -19 0 -28 Z"/>'
+        '<path class="or" d="M-10 0 H10 M0 -10 V10"/>',
+        '<path d="M-15 29 Q-12 18 -22 5 C-39 -20 -10 -40 10 -27 Q21 -21 19 -10 L28 3 L21 6 '
+        'Q22 21 14 20 L8 19 L6 30"/><path class="or" d="M-16 -5 L-5 -16 L7 -8 L-4 3 Z"/>'
+        + _points([(-16, -5), (-5, -16), (7, -8), (-4, 3)], 3, 'or-plein'),
+    )
+    centres = ((320, 61), (524, 179), (452, 365), (188, 365), (116, 179))
+    fil = '''<path class="pale" d="M380 65 Q456 82 500 136 M531 247 Q526 307 490 334
+         M388 396 Q320 419 252 396 M150 334 Q114 307 109 247 M140 136 Q184 82 260 65"/>'''
+    groupes = []
+    for (x, y), signe, titre in zip(centres, signes, LIBELLES['piliers']):
+        groupes.append(f'''<g transform="translate({x} {y})"><g class="gras" filter="url(#trait)">{signe}</g>
+<text class="nom detail" y="58" text-anchor="middle">{html.escape(titre)}</text></g>''')
+    return (f'<g filter="url(#trait)">{fil}</g>{"".join(groupes)}'
+            '<text class="monogramme detail" x="320" y="274" text-anchor="middle">Æ</text>')
 
 
-def _helice(x0: float, x1: float, y: float, signe: int) -> str:
-    """Un brin de la double hélice de l'ADN, entre x0 et x1."""
-    return chemin([(x, y + signe * 9 * math.sin(2 * math.pi * (x - 252) / 30)) for x in range(int(x0), int(x1) + 1, 2)])
+def _adn() -> str:
+    """Deux brins enroulés. Les barreaux au milieu du dessin sont repris en or."""
+    longueur, periode, amplitude = 500, 220, 65
+    def y(x):
+        return amplitude * math.cos(math.tau * x / periode)
+    brins = ''.join(f'<path class="gras" d="{chemin((x, s * y(x)) for x in range(-longueur // 2, longueur // 2 + 1, 3))}"/>'
+                    for s in (-1, 1))
+    barreaux = []
+    for x in range(-238, 239, 14):
+        h = abs(y(x))
+        if h < 13:
+            continue
+        style = 'or gras' if abs(x) < 50 else 'pale'
+        barreaux.append(f'<path class="{style}" d="M{x} {n(6 - h)} V{n(h - 6)}"/>')
+    return f'''<g transform="translate(320 240) rotate(-32)">{brins}{''.join(barreaux)}
+<path class="or" d="M-11 -89 L-17 -111 M10 -87 L18 -104 M-11 89 L-18 105 M9 88 L17 111"/></g>'''
 
 
-def _mito(cx: float, cy: float, angle: float) -> str:
-    return (f'<g class="a k-mito" transform="translate({cx} {cy}) rotate({angle})"><ellipse rx="30" ry="13"/>'
-            '<path class="fin" d="M-21 0 L-14 -7 L-7 7 L0 -7 L7 7 L14 -7 L21 0"/></g>')
+def _arteres() -> str:
+    """Des fibres souples. Quelques attaches cèdent entre les deux faisceaux."""
+    fibres = []
+    for signe in (-1, 1):
+        for i in range(7):
+            def fibre(x):
+                vague = 25 * math.sin(x / 65 + i * .23)
+                ecart = 19 + 40 * math.exp(-((x - 55) / 113) ** 2)
+                return vague + signe * (ecart + i * 11)
+            d = chemin((x, fibre(x)) for x in range(-246, 247, 6))
+            style = 'gras' if i in (0, 6) else 'fin pale'
+            fibres.append(f'<path class="{style}" d="{d}"/>')
+    return f'''<g transform="translate(320 236) rotate(-19)">
+{''.join(fibres)}
+<g class="or gras"><path d="M-195 -25 L-179 10 M-158 -34 L-149 -3 M-115 -45 L-103 -10"/>
+<path d="M-66 -49 L-58 -27 M-45 2 L-47 7 M-12 -46 L-7 -25 M9 29 L11 43
+         M53 -37 L57 -17 M68 57 L74 79 M126 -24 L137 -12 M149 52 L156 64"/>
+<path class="fin" d="M-12 4 l-14 -7 M-4 -1 L-8 -10 M7 12 L22 9 M68 19 l14 -5 M55 20 l-6 -12 M57 30 l-12 5"/></g>
+</g>'''
 
 
-def _amas(cx: float, cy: float) -> str:
-    grains = ((0, 0, 6), (10, -4, 5), (-9, 5, 5.5), (4, 10, 4.5), (-6, -9, 4), (13, 7, 4))
-    return '<g class="a k-amas">' + ''.join(f'<circle class="plein" cx="{cx + dx}" cy="{cy + dy}" r="{r}"/>'
-                                            for dx, dy, r in grains) + '</g>'
+def _defenses() -> str:
+    """Le thymus, entre les clavicules. Les deux lobes sont dessinés en miroir."""
+    cote = '''
+<path class="gras" d="M-64 -195 C-61 -163 -52 -131 -83 -117 C-111 -104 -161 -100 -191 -69
+    C-217 -42 -214 6 -224 52 Q-232 94 -241 137"/>
+<path d="M-16 -84 C-23 -78 -43 -85 -63 -87 Q-120 -92 -149 -77
+    M-168 -12 C-177 35 -157 52 -156 76 Q-155 126 -138 174"/>
+<path class="fin pale" d="M-50 -153 Q-22 -105 -22 -93 M-135 -37 Q-159 6 -156 36
+    M-181 36 Q-172 53 -176 76"/>
+<path class="pale fin" d="M-36 -50 C-74 -68 -123 16 -123 67 Q-126 112 -88 97
+    Q-64 88 -38 89 C-5 83 -46 53 -35 15"/>
+<path class="or gras" d="M-2 -40 C-25 -65 -49 -6 -37 20 Q-27 53 -8 42 Q-2 38 -3 24 Z"/>
+<path class="or fin" d="M-28 25 Q-41 -2 -22 -27 M-26 -7 l-11 12 M-25 3 l-10 12 M-22 13 l-8 9"/>
+'''
+    cellules = ''.join(f'<g class="detail"><circle class="or" cx="{x}" cy="{y}" r="{r}"/>'
+                       f'<circle class="or-plein" cx="{x - 1}" cy="{y + 1}" r="{r * .33}"/></g>'
+                       for x, y, r in [(0, 62, 6), (-14, 81, 10), (16, 97, 8), (-44, 113, 7),
+                                       (57, 123, 6), (-11, 146, 10), (31, 166, 7)])
+    return f'<g transform="translate(320 249)">{cote}<g transform="scale(-1 1)">{cote}</g>{cellules}</g>'
 
 
-def _bezier(p0, p1, p2, p3, x: float) -> float:
-    """L'ordonnée d'une courbe de Bézier cubique à l'abscisse x (abscisses croissantes)."""
-    bas, haut = 0.0, 1.0
-    for _ in range(60):
-        t = (bas + haut) / 2
-        xt = (1 - t) ** 3 * p0[0] + 3 * (1 - t) ** 2 * t * p1[0] + 3 * (1 - t) * t ** 2 * p2[0] + t ** 3 * p3[0]
-        bas, haut = (t, haut) if xt < x else (bas, t)
-    return (1 - t) ** 3 * p0[1] + 3 * (1 - t) ** 2 * t * p1[1] + 3 * (1 - t) * t ** 2 * p2[1] + t ** 3 * p3[1]
+def _memoire() -> str:
+    """Le profil, une voix et les liens entre les neurones."""
+    points = [(199, 205), (233, 142), (289, 179), (324, 121), (379, 174), (319, 228), (252, 245)]
+    liens = ((0, 1), (0, 6), (0, 2), (1, 2), (1, 3), (2, 6), (2, 3), (2, 4), (2, 5), (3, 4), (4, 5), (5, 6))
+    reseau = ''.join(f'<path class="or" d="M{points[a][0]} {points[a][1]} '
+                     f'Q{(points[a][0] + points[b][0]) / 2 + 5} {(points[a][1] + points[b][1]) / 2 - 8} '
+                     f'{points[b][0]} {points[b][1]}"/>' for a, b in liens)
+    voix = ''.join(f'<path d="M{466 + i * 10} {230 - r} v{2 * r}"/>'
+                   for i, r in enumerate([4, 12, 8, 24, 45, 28, 12, 22, 8, 4]))
+    return f'''
+<path class="gras" d="M160 429 C187 401 199 375 198 331 C197 302 143 270 140 198
+    C135 101 207 47 292 51 C367 53 416 103 419 157 Q417 171 411 187
+    C411 203 431 222 437 236 Q439 244 429 247 L414 251
+    Q411 257 417 266 Q421 272 405 280 Q419 287 410 294 Q406 299 407 308
+    C414 355 362 328 348 341 Q332 366 347 402"/>
+<path d="M367 210 Q382 218 400 207 M361 193 Q379 180 400 185 M405 280 Q393 279 385 281
+    M207 299 Q214 311 225 316 M347 341 Q321 336 300 319"/>
+<path class="fin pale" d="M171 139 Q188 91 252 78 M203 112 Q221 96 244 91
+    M327 355 Q319 372 328 395 M380 214 L389 219 M390 212 L399 215"/>
+<g class="pale">{voix}</g>{reseau}<g class="detail">{_points(points, 6, 'or-plein')}</g>'''
 
 
-def scene() -> str:
-    """Le schéma de la scène de l'accueil, en six tableaux qui se succèdent au défilement
-    (site/accueil/accueil.js) : la courbe du risque (humain, sans montée, hydre ; elle revient
-    pour retarder et ralentir) ; une cellule et ce qui s'y abîme ; l'âge biologique qui redescend
-    dans l'embryon, et les quatre facteurs ; deux gouttes de sang ; les deux prises de sang de
-    l'expérience ; la même prise de sang chez l'humain. Rien n'est à l'échelle, rien n'est une
-    mesure."""
-    x0, x1, bas, haut = SCENE_X0, SCENE_X1, SCENE_BAS, SCENE_HAUT
-    longueur = x1 - x0
-    y_retarde = risque((longueur - SCENE_DECALE) / longueur)
-    y_ralenti = risque(1, SCENE_K_FIN)
-
-    def droite(ident: str, y: float, cle: str, classe: str = '') -> str:
-        return f'<text id="{ident}" class="a nom {classe}" x="{x1 + 12}" y="{n(y + 4.5)}">{LIBELLES[cle]}</text>'
-
-    def dessus(ident: str, cle: str, classe: str = '') -> str:
-        return f'<text id="{ident}" class="a nom {classe}" x="{x1}" y="{bas - 12}" text-anchor="end">{LIBELLES[cle]}</text>'
-
-    def axes(gauche: str, droite_: str) -> str:
-        return (f'<g filter="url(#trait)"><path class="fin pale" d="M{x0 - 8} {haut - 10} L{x0 - 8} {bas + 10} L{x1 + 4} {bas + 10}"/></g>'
-                f'<text class="nom" x="{x0 - 8}" y="{haut - 24}">{gauche}</text>'
-                f'<text class="nom" x="{x1 + 4}" y="{bas + 36}" text-anchor="end">{droite_}</text>')
-
-    courbe = f'''<g id="scene-courbe">
-{axes(LIBELLES['pente_risque'], LIBELLES['pente_age'])}
-<g filter="url(#trait2)">
-<path id="c-plat" class="a or fin tirets-longs" clip-path="url(#plat-clip)" d="M{x0} {bas} L{x1} {bas}"/>
-<path id="c-hydre" class="trace or gras" pathLength="1" d="M{x0} {bas} L{x1} {bas}"/>
-<path id="c-fantome" class="a fin pale tirets-longs" d="{courbe_risque()}"/>
-<path id="c-ralentir" class="a or gras" d="{courbe_risque()}"/>
-<path id="c-humain" class="trace gras" pathLength="1" d="{courbe_risque()}"/>
+def _reserve() -> str:
+    """Une cellule souche, les globules rouges issus de sa lignée et la réserve renouvelée."""
+    sang, reserve = (html.escape(t) for t in LIBELLES['reserve'])
+    globules = ''.join(f'''
+    <g transform="translate({x} {y}) rotate({a})">
+        <path class="gras" d="M-39 0 C-38 -31 36 -32 39 -2 C43 28 -39 31 -39 0 Z"/>
+        <path class="fin pale" d="M-38 4 C-38 32 35 33 39 5"/>
+        <path class="or" d="M-21 -2 C-19 -15 20 -16 21 -3 C23 9 -21 12 -21 -2 Z"/>
+    </g>''' for x, y, a in [(101, 284, -31), (208, 274, 19), (163, 340, -16), (247, 342, -38)])
+    cellules = ''.join(_cellule(x, y, 42, a) for x, y, a in
+                       [(431, 300, 21), (519, 291, -81)])
+    return f'''
+<g filter="url(#trait)">
+    {_cellule(320, 86, 59, -35)}
+    <path class="or gras" d="M320 163 C320 198 160 178 160 225 M147 213 L160 226 L173 213
+        M320 163 C320 198 474 178 474 225 M461 213 L474 226 L487 213"/>
+    {globules}
+    {cellules}
 </g>
-<circle id="p-dix" class="a or-plein" cx="{x0}" cy="{bas}" r="5.5"/>
-<text id="n-dix" class="a nom or" x="{x0}" y="{bas + 36}" text-anchor="middle">{LIBELLES['scene_dix']}</text>
-{droite('n-humain', haut, 'scene_humain', 'clair')}
-{dessus('n-plat', 'scene_plat', 'or')}
-{dessus('n-hydre', 'scene_hydre', 'or')}
-{droite('n-retarder', y_retarde, 'scene_retarder', 'clair')}
-{droite('n-ralentir', y_ralenti, 'scene_ralentir', 'or')}
+<g class="detail" text-anchor="middle">
+    <text class="nom" x="160" y="413">{sang}</text>
+    <text class="nom" x="474" y="413">{reserve}</text>
 </g>'''
 
-    # La cellule ; ses noms au-dessus d'elle, chacun relié à ce qu'il nomme par un trait fin.
-    adn = ''.join(f'<path d="{_helice(a, b, 250, s)}"/>' for a, b in ((252, 290), (302, 340)) for s in (1, -1))
-    noms_cellule = ''.join(
-        f'<g class="a k-nom"><path class="fin pale" d="M{x} 88 L{cible[0]} {cible[1]}"/>'
-        f'<text class="nom clair" x="{x}" y="76" text-anchor="middle">{LIBELLES[cle]}</text></g>'
-        for x, cible, cle in ((150, (188, 186), 'cellule_proteines'), (300, (298, 236), 'cellule_adn'), (470, (448, 200), 'cellule_mito')))
-    cellule = f'''<g id="scene-cellule">
-<g filter="url(#trait)"><path id="k-membrane" class="trace gras" pathLength="1" d="{_membrane(320, 262, 190, 150)}"/>
-<circle id="k-noyau" class="trace" pathLength="1" cx="296" cy="250" r="62"/>
-<g id="k-adn" class="a">{adn}</g>
-<path id="k-casse" class="a or" d="M291 236 L285 226 M301 264 L307 274"/>
-{_mito(448, 214, -24)}{_mito(430, 334, 18)}{_mito(192, 334, 32)}
-{_amas(196, 194)}{_amas(366, 380)}</g>
-{noms_cellule}
-</g>'''
 
-    v = ((x0 + 6, 236), (108, 300), (136, 386), (172, 386)), ((172, 386), (236, 386), (392, 262), (x1, 124))
-    y_saut = _bezier(*v[1], 440)
-    embryon = f'''<g id="scene-embryon">
-{axes(LIBELLES['embryon_age'], LIBELLES['embryon_temps'])}
-<g filter="url(#trait2)">
-<path id="e-courbe" class="trace gras" pathLength="1" d="M{v[0][0][0]} {v[0][0][1]} C{v[0][1][0]} {v[0][1][1]} {v[0][2][0]} {v[0][2][1]} {v[0][3][0]} {v[0][3][1]} C{v[1][1][0]} {v[1][1][1]} {v[1][2][0]} {v[1][2][1]} {v[1][3][0]} {v[1][3][1]}"/>
-<path id="e-saut" class="trace or" pathLength="1" d="M440 {n(y_saut + 10)} L440 374 M432 362 L440 375 L448 362"/>
-</g>
-<path id="e-zero-ligne" class="a fin or tirets" d="M172 394 L172 {bas + 10}"/>
-<circle id="e-zero" class="a or-plein" cx="172" cy="386" r="6"/>
-<circle id="e-adulte" class="a plein" cx="440" cy="{n(y_saut)}" r="5"/>
-<text id="n-zero" class="a nom or" x="172" y="{bas + 36}" text-anchor="middle">{LIBELLES['embryon_zero']}</text>
-<text id="n-facteurs" class="a nom or" x="452" y="{n((y_saut + 374) / 2 + 4)}">{LIBELLES['embryon_facteurs']}</text>
-</g>'''
+def _duree() -> str:
+    """Le battement de la première planche se prolonge dans un signe d'infini."""
+    return '''
+<path class="gras" d="M24 238 H69 C80 238 78 222 91 222 C101 222 101 238 112 238
+    L132 238 L146 254 L167 109 L187 329 L204 238 L232 238
+    C248 238 246 192 272 192 C296 192 296 238 315 238 H341"/>
+<path class="or gras" d="M341 238 C341 165 412 148 477 238
+    C542 328 613 311 613 238 C613 165 542 148 477 238 C412 328 341 311 341 238"/>
+<path class="fin or pale" d="M352 222 C364 181 409 182 447 221
+    M507 255 C548 297 592 290 602 253 M359 279 Q393 304 435 268 M511 207 Q539 180 564 185"/>'''
 
-    gouttes = ((176, LIBELLES['sang_volonte'], 9, 11), (464, LIBELLES['sang_restriction'], 5, 23))
-    sang_ = ''.join(f'<circle class="trace goutte" pathLength="1" cx="{cx}" cy="230" r="116"/>'
-                    f'<text class="nom clair" x="{cx}" y="388" text-anchor="middle">{nom}</text>'
-                    f'{_cellules(cx, 230, memoires, graine)}' for cx, nom, memoires, graine in gouttes)
-    legende = (f'<g class="cellule"><circle class="corps" cx="214" cy="62" r="9"/></g>'
-               f'<text class="nom" x="230" y="66.5">{LIBELLES["sang_naif"]}</text>'
-               f'<g class="cellule memoire"><circle class="corps" cx="372" cy="62" r="9"/></g>'
-               f'<text class="nom" x="388" y="66.5">{LIBELLES["sang_memoire"]}</text>')
-    sang = f'<g id="scene-sang"><g filter="url(#trait)">{sang_}</g><g class="sang-legende">{legende}</g></g>'
 
-    # L'expérience (recherche/2026-11-21-restriction-cellules/protocole.md) : deux prises de sang
-    # par souris, à 16 puis à 28 mois. À volonté, les lymphocytes T mémoire prennent la place des
-    # naïfs entre les deux (observé) ; chez qui mange moins, ils sont moins nombreux à 16 mois
-    # (observé) ; à 28 mois, le point d'interrogation est ce que l'expérience mesurera. Les
-    # proportions sont un schéma, pas des mesures.
-    (c16, c28), (l1, l2), rg = (290, 490), (196, 366), 72
+_PLANCHES = {
+    'coeur': _coeur, 'reserve': _reserve, 'senescence': lambda: _tissu(False), 'ensemble': _ensemble,
+    'cellules': lambda: _tissu(True), 'adn': _adn, 'arteres': _arteres,
+    'defenses': _defenses, 'memoire': _memoire, 'duree': _duree,
+}
 
-    def goutte_m(cx: float, cy: float, memoires: int, graine: int) -> str:
-        return (f'<g class="m-goutte"><circle class="trace goutte" pathLength="1" cx="{cx}" cy="{cy}" r="{rg}"/>'
-                f'{_cellules(cx, cy, memoires, graine, nombre=10, rayon=56, r=10.5, ecart=25)}</g>')
 
-    def fleche(y: float) -> str:
-        return f'<path class="trace m-fleche" pathLength="1" d="M{c16 + rg + 12} {y} L{c28 - rg - 12} {y} M{c28 - rg - 20} {y - 7} L{c28 - rg - 12} {y} L{c28 - rg - 20} {y + 7}"/>'
-
-    entetes = ''.join(f'<text class="nom clair" x="{x}" y="104" text-anchor="middle">{LIBELLES["exp_mois"].format(m)}</text>'
-                      for x, m in ((c16, 16), (c28, 28)))
-    lignes = ''.join(f'<text class="nom clair" x="{c16 - rg - 18}" y="{y + 4.5}" text-anchor="end">{LIBELLES[cle]}</text>'
-                     for y, cle in ((l1, 'sang_volonte'), (l2, 'sang_restriction')))
-    mesure = f'''<g id="scene-mesure"><g class="sang-legende">{legende}</g>{entetes}{lignes}
-<g filter="url(#trait)">{goutte_m(c16, l1, 4, 31)}{goutte_m(c16, l2, 2, 37)}{fleche(l1)}{fleche(l2)}{goutte_m(c28, l1, 7, 41)}
-<circle id="m-inconnue" class="a goutte tirets" cx="{c28}" cy="{l2}" r="{rg}"/></g>
-<text id="m-question" class="a m-question" x="{c28}" y="{l2 + 29}" text-anchor="middle">?</text>
-</g>'''
-
-    # La même prise de sang chez la souris et chez l'humain : une flèche en arc de l'une à l'autre.
-    gy, gr, (a0, a1), sommet = 290, 96, (222, 418), 108
-    bout = (a1, 212)
-    dx, dy = bout[0] - 320, bout[1] - sommet
-    l = math.hypot(dx, dy)
-    pointe = ' '.join(
-        f'{"M" if i == 0 else "L"}{n(x)} {n(y)}' for i, (x, y) in enumerate((
-            (bout[0] - 14 * (dx * math.cos(a) - dy * math.sin(a)) / l, bout[1] - 14 * (dx * math.sin(a) + dy * math.cos(a)) / l)
-            if a is not None else bout for a in (math.radians(28), None, math.radians(-28)))))
-
-    def goutte_h(cx: float, memoires: int, graine: int, cle: str) -> str:
-        return (f'<g class="h-goutte"><circle class="trace goutte" pathLength="1" cx="{cx}" cy="{gy}" r="{gr}"/>'
-                f'{_cellules(cx, gy, memoires, graine, nombre=12, rayon=76, r=13, ecart=31)}</g>')
-
-    humain = f'''<g id="scene-humain"><g filter="url(#trait)">{goutte_h(150, 5, 43, 'humain_souris')}
-<path id="h-arc" class="trace" pathLength="1" d="M{a0} 212 Q320 {sommet} {a1} 212 {pointe}"/>{goutte_h(490, 6, 47, 'humain_humain')}</g>
-<text id="n-mesure" class="a nom or" x="320" y="142" text-anchor="middle">{LIBELLES['humain_mesure']}</text>
-<text class="a h-nom nom clair" x="150" y="{gy + gr + 34}" text-anchor="middle">{LIBELLES['humain_souris']}</text>
-<text class="a h-nom nom clair" x="490" y="{gy + gr + 34}" text-anchor="middle">{LIBELLES['humain_humain']}</text>
-</g>'''
-
-    return svg('scene', '0 0 640 480', LIBELLES['scene'],
-               f'<defs><clipPath id="plat-clip"><rect id="plat-rect" x="{x0 - 8}" y="{bas - 30}" width="0" height="60"/></clipPath></defs>'
-               f'{courbe}{cellule}{embryon}{sang}{mesure}{humain}')
+def scene(cle: str) -> str:
+    """Les dessins sont décoratifs. Les libellés restent nets, hors du filtre de plume."""
+    planche = _PLANCHES[cle]()
+    if cle not in ('ensemble', 'reserve'):
+        planche = f'<g filter="url(#trait)">{planche}</g>'
+    return ('<svg class="dessin d-scene" viewBox="0 0 640 480" aria-hidden="true" focusable="false">'
+            f'{planche}</svg>')
 
 
 # ------------------------------------------------------------------ vieillir

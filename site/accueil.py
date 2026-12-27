@@ -1,14 +1,7 @@
-"""L'accueil d'ÆTERNAM, une seule histoire et une seule direction à financer.
+"""L'accueil d'ÆTERNAM. Un dessin par passage du récit, puis une adresse de contact.
 
-Sur la nuit, de bout en bout : le nom et la question, puis des temps, un par écran, chacun avec
-son schéma. D'abord décortiquer le vieillissement (un risque de mourir qui monte, sans loi qui
-l'impose, et qui se joue dans les cellules) ; puis le principe (une cellule peut rajeunir) ; puis
-copier ce qui marche, jusqu'à l'expérience à financer, celle des cellules (décision d'Aitor du
-21/11/2026). Le dernier temps est l'appel.
-
-Aucun texte ni aucun nombre n'est saisi ici : les textes viennent de ACCUEIL (site/langues/),
-les nombres des études, par site/generer.py. Aucun sur-titre : un titre se suffit, ce qui le
-précise vient après lui.
+Chaque texte et son dessin restent ensemble dans la page, avec ou sans animation.
+Les deux éditions utilisent les mêmes clés dans ACCUEIL, dans site/langues/.
 """
 from __future__ import annotations
 
@@ -16,9 +9,7 @@ import dessins
 
 
 def heros(a: dict) -> str:
-    """Le nom et la question, seuls ; le schéma n'apparaît qu'au défilement, dans la scène animée.
-    Un cran par temps, appel compris : le défilement s'arrête là où ce temps est entièrement
-    montré (accueil.css)."""
+    """Le nom et la question. Un cran de défilement par passage, contact compris."""
     nombre = len(a['temps']) + 1
     crans = ''.join(f'<span class="cran" style="--k: {k}" aria-hidden="true"></span>' for k in range(nombre))
     return f'''<section class="heros nuit" id="heros" aria-label="ÆTERNAM" style="--temps: {nombre}">
@@ -27,29 +18,25 @@ def heros(a: dict) -> str:
 <h1 class="mot">ÆTERNAM</h1>
 <p class="heros-question">{a['question']}</p>
 </div>
-<div class="scene" aria-hidden="true">{dessins.scene()}</div>
-<p class="heros-defiler" aria-hidden="true">{a['defiler']} <span></span></p>
+<button type="button" class="heros-defiler" aria-controls="recit">{a['defiler']} <span></span></button>
 </div>
 {crans}
 </section>'''
 
 
 def recit(a: dict, contact: dict | None) -> str:
-    """Les temps : une phrase, puis ce qui la prouve, sources dans la phrase. Le dernier est
-    l'appel : le cri, ce que l'on demande, et l'adresse, seule action de la page (sans adresse,
-    le cri et la phrase restent seuls).
-
-    Dans la scène animée, les temps se succèdent, un par écran, à côté du schéma qu'ils
-    commentent (site/accueil/accueil.js) ; sans elle, ils se lisent l'un sous l'autre."""
+    """Le texte suffit au récit. Les dessins au trait sont décoratifs."""
     temps = ''.join(f'''<li class="temps">
-<h2>{t['phrase']}</h2>
-<p>{t['texte']}</p>
-</li>''' for t in a['temps'])
+<div class="propos"><h2>{t['phrase']}</h2>
+<p>{t['texte']}</p></div>
+<div class="scene" aria-hidden="true">{dessins.scene(cle)}</div>
+</li>''' for cle, t in a['temps'].items())
     adresse = (f'\n<p class="appel-adresse"><a href="{contact["ecrire"]}">{contact["affiche"]}</a></p>'
                if contact else '')
     appel = f'''<li class="temps final" id="contact">
 <h2>{a['cri']}</h2>
 <p>{a['appel_texte']}</p>{adresse}
+<p class="statut">{a['statut']} <a href="/recherche/#protocole">{a['suite']}</a></p>
 </li>'''
     return f'''<section class="recit nuit" id="recit" aria-label="{a['recit_label']}">
 <ol class="temps-liste">{temps}{appel}</ol>

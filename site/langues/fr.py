@@ -17,8 +17,7 @@ MOIS = ('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août
         'septembre', 'octobre', 'novembre', 'décembre')
 
 UI = {
-    'description_site': 'Peut-on vivre pour toujours ? Ce que l’on mesure du vieillissement, ce qu’il reste à trouver, et un blog pour les curieux : '
-                        'la mémoire, le cerveau, la vision, le rêve, le temps et la simulation.',
+    'description_site': 'Peut-on vivre sans mourir ? Le projet d’ÆTERNAM est de préserver nos souvenirs et la capacité de notre corps à se réparer, quel que soit notre âge.',
     'introuvable': 'Page introuvable.',
     'retour_accueil': 'Revenir à l’accueil',
     # Navigation : la pastille du haut, la même dans le pied.
@@ -32,7 +31,7 @@ UI = {
     'ecrit_en': {'fr': 'en français', 'en': 'en anglais'},
     'licence_pied': ('Textes, figures et résultats sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="noopener">CC BY 4.0</a>. '
                      'Code sous licence <a href="https://github.com/aitorgarcia21/aeternam/blob/main/LICENSE-CODE" rel="noopener">MIT</a>. '
-                     '<a href="https://github.com/aitorgarcia21/aeternam" rel="noopener">Tout est public.</a>'),
+                     '<a href="https://github.com/aitorgarcia21/aeternam" rel="noopener">Code et études publiées</a>'),
     'adresse_licence': 'https://creativecommons.org/licenses/by/4.0/deed.fr',
     # Articles
     'dans_article': 'Dans cet article',
@@ -71,16 +70,9 @@ UI = {
     # Les dessins au trait (site/dessins.py) : ce que chacun montre, pour qui ne le voit pas.
     'dessins': {
         'vieillir': 'Deux traits : le risque de mourir, qui monte de plus en plus vite avec l’âge, et une ligne qui reste plate.',
-        'pente_age': 'âge', 'pente_risque': 'risque de mourir',
         'vieillir_risque': 'risque de mourir', 'vieillir_sans': 'sans vieillir',
-        'scene': 'Schéma : le risque de mourir monte de plus en plus vite avec l’âge ; sans cette montée, il resterait plat, comme chez l’hydre ; une cellule et ce qui s’y abîme ; l’âge biologique des cellules qui redescend au début de l’embryon, et quatre facteurs qui ramènent une cellule adulte en bas ; retarder repousse la courbe, ralentir adoucit sa pente ; deux gouttes de sang, l’une plus jeune ; deux prises de sang par souris, à 16 et à 28 mois, la dernière encore inconnue chez celles qui mangent moins ; la même prise de sang chez la souris et chez l’humain.',
-        'humain_souris': 'souris', 'humain_humain': 'humain', 'humain_mesure': 'même prise de sang',
-        'scene_dix': '10 ans', 'scene_plat': 'sans montée',
-        'cellule_adn': 'ADN', 'cellule_proteines': 'protéines', 'cellule_mito': 'mitochondrie',
-        'embryon_age': 'âge biologique des cellules', 'embryon_temps': 'temps', 'embryon_zero': 'remise à zéro', 'embryon_facteurs': 'quatre facteurs',
-        'scene_humain': 'humain', 'scene_hydre': 'hydre', 'scene_retarder': 'retarder', 'scene_ralentir': 'ralentir',
-        'sang_volonte': 'à volonté', 'sang_restriction': 'mange moins', 'sang_naif': 'T naïf', 'sang_memoire': 'T mémoire',
-        'exp_mois': '{} mois',
+        'piliers': ('Cellules', 'ADN', 'Artères', 'Défenses', 'Mémoire'),
+        'reserve': ('Globules rouges', 'Cellules souches'),
         'relativite': 'Un trou noir entouré de son disque, deux rayons de lumière déviés et deux horloges : la plus proche bat moins vite.',
         'vision': 'Un œil dont la pupille est une grille de points ; certains s’allument et dessinent la lettre E.',
         'memoire': 'Un réseau de neurones ; cinq d’entre eux, en or, se réactivent ensemble.',
@@ -92,35 +84,60 @@ UI = {
 }
 
 # ---------------------------------------------------------------- l'accueil
-# Un seul sujet, l'immortalité, puis un blog de recherche ouvert ; ni CAP ni Musée sur le site
-# (décisions d'Aitor du 20/11/2026). Le sujet se pose comme une question, jamais comme une
-# description du site, et aucun sur-titre ne coiffe un titre.
+# Un seul récit. Chaque clé de « temps » choisit le dessin qui accompagne le texte.
 ACCUEIL = {
-    'titre_page': 'ÆTERNAM — peut-on vivre pour toujours ?',
-    'description': 'Peut-on vivre pour toujours ? Le vieillissement se joue dans les cellules. Nos mesures, souris par souris : les molécules connues retardent le vieillissement, la restriction calorique le ralentit. L’expérience qui reste à financer : savoir si elle freine le vieillissement des cellules.',
-    'question': 'Peut-on vivre pour toujours ?',
+    'titre_page': 'ÆTERNAM — Peut-on vivre sans mourir ?',
+    'description': 'Peut-on vivre sans mourir ? ÆTERNAM étudie cinq actions pour mettre fin au vieillissement, préserver nos souvenirs et permettre à nos organes de se réparer à tout âge.',
+    'question': 'Peut-on vivre sans mourir ?',
     'defiler': 'Défiler',
-    # Cinq temps, un par écran, chacun avec son schéma (scene de site/dessins.py) : la courbe du
-    # risque monte, l'hydre reste plate, retarder repousse la courbe, ralentir adoucit sa pente,
-    # le sang des souris restreintes reste plus jeune. Une phrase, puis ce qui la prouve.
-    'recit_label': 'Ce que l’on sait',
-    'temps': (
-        {'phrase': 'Vieillir, c’est un risque de mourir qui monte de plus en plus vite.', 'texte': 'Chez l’adulte, il double <a href="https://doi.org/10.1126/science.2392680" rel="noopener">environ tous les 8 ans</a>.'},
-        {'phrase': 'Sans cette montée, nous vivrions des millénaires.', 'texte': 'À 10 ans, le risque de mourir est d’environ <a href="https://www.ssa.gov/oact/STATS/table4c6.html" rel="noopener">1 sur 10 000 par an</a>. S’il restait à ce niveau toute la vie, une personne sur deux vivrait plus de 5 000 ans.'},
-        {'phrase': 'Ce n’est pas une loi de la nature.', 'texte': 'Chez 2 256 hydres suivies huit ans au laboratoire, le risque de mourir <a href="https://doi.org/10.1073/pnas.1521002112" rel="noopener">n’a pas augmenté avec l’âge</a>.'},
-        {'phrase': 'Le vieillissement se joue dans nos cellules.', 'texte': 'La plupart des <a href="https://doi.org/10.1016/j.cell.2022.11.001" rel="noopener">douze marques du vieillissement</a> se passent à l’intérieur des cellules : l’ADN s’y abîme, et les mitochondries, qui donnent l’énergie, y faiblissent.'},
-        {'phrase': 'Et une cellule peut rajeunir.', 'texte': 'Un bébé naît jeune de parents qui ne le sont plus : au début de chaque embryon, <a href="https://doi.org/10.1126/sciadv.abg6082" rel="noopener">l’âge biologique des cellules redescend</a>.'},
-        {'phrase': 'Quatre facteurs refont ce que fait l’embryon.', 'texte': 'Ils <a href="https://doi.org/10.1016/j.cell.2006.07.024" rel="noopener">ramènent une cellule adulte à l’état embryonnaire</a>, et trois d’entre eux ont <a href="https://doi.org/10.1038/s41586-020-2975-4" rel="noopener">rendu la vue à des souris âgées</a> ; poussés trop loin, <a href="https://doi.org/10.1038/nature12586" rel="noopener">ils donnent des tumeurs</a>.'},
-        {'phrase': 'Chez la souris, les traitements qui allongent la vie retardent le vieillissement sans le ralentir.', 'texte': 'Sur [[rr_souris]] souris, les [[rr_efficaces]] traitements de ce type repoussent la courbe, mais <a href="/retarder-ou-ralentir/">aucun n’en adoucit la pente</a> de façon établie.'},
-        {'phrase': 'Manger moins ralentit le vieillissement.', 'texte': 'Chez [[rs_souris]] souris, manger 40 % de moins <a href="/restriction/">multiplie par [[rs_l40]]</a> le temps que met le risque à doubler. Chez l’humain, deux ans à manger moins ont ralenti de 2 à 3 % <a href="https://doi.org/10.1038/s43587-022-00357-y" rel="noopener">un rythme du vieillissement lu dans le sang</a>.'},
-        {'phrase': 'Chez les souris qui mangent moins, le sang reste plus jeune.', 'texte': 'Avec l’âge, les lymphocytes T naïfs, des globules blancs qui n’ont encore jamais servi, cèdent la place aux lymphocytes T mémoire. Chez elles, <a href="/cellules-du-sang/">les naïfs restent plus nombreux</a>.'},
-        {'phrase': 'Deux prises de sang par souris diront si leur sang vieillit moins vite.', 'texte': 'Environ [[cs_r_cd8m_n90]] souris, mesurées à 16 puis à 28 mois : chez celles qui mangent moins, les lymphocytes T mémoire prendront-ils moins vite la place des naïfs ? <a href="/cellules-du-sang/#rythme">Le protocole</a> écrit d’avance ce qui nous donnerait tort.'},
-        {'phrase': 'Si leur sang vieillit moins vite, nous saurons quoi copier.', 'texte': 'Il restera à obtenir cet effet sans régime, et la même prise de sang le vérifiera chez l’humain. C’est l’expérience à financer.'},
-    ),
-    # L'appel, dernier temps de la scène : le cri, puis ce que l'on demande ; l'adresse suit.
-    'cri': 'Nous trouverons.',
-    'appel_texte': 'Ce que nous trouverons sera à tout le monde. Pour financer cette expérience ou contester nos calculs, écrivez-nous.',
-    'appel_objet': 'Contact',
+    'recit_label': 'Le protocole ÆTERNAM',
+    'temps': {
+        'coeur': {
+            'phrase': 'Mettre fin au vieillissement.',
+            'texte': 'Un cœur qui battrait deux cents ans ne suffirait pas. Il faudrait que les poumons continuent d’oxygéner le sang, que les reins le filtrent et que le cerveau garde nos souvenirs. Comment permettre à tous nos organes de durer aussi longtemps ?',
+        },
+        'reserve': {
+            'phrase': 'Le sang se renouvelle. Et le cœur ?',
+            'texte': 'En quelques mois, nous remplaçons la plupart de nos globules rouges. Dans le cœur, certaines cellules assurent chaque battement pendant des décennies. Notre corps doit pouvoir remplacer les unes et réparer les autres sur place.',
+        },
+        'senescence': {
+            'phrase': 'Ce qui nous répare vieillit aussi.',
+            'texte': 'Dans nos os, des cellules souches produisent les cellules du sang et renouvellent leur propre réserve. Mais elles aussi peuvent s’abîmer. C’est une des raisons pour lesquelles, avec l’âge, les dégâts finissent par s’accumuler plus vite que le corps ne les répare.',
+        },
+        'ensemble': {
+            'phrase': 'Un protocole, cinq actions.',
+            'texte': 'Pour qu’un organe se répare, il faut préserver ses cellules, leur ADN, la circulation du sang et nos défenses. Le cerveau pose une question de plus. Comment le réparer sans perdre nos souvenirs ? Le protocole ÆTERNAM réunit ces cinq objectifs.',
+        },
+        'cellules': {
+            'phrase': 'Faire place aux cellules saines.',
+            'texte': 'La sénescence cellulaire peut nous protéger du cancer en empêchant une cellule abîmée de se multiplier. Certaines de ces cellules finissent pourtant par nuire à leurs voisines. Nous voulons les retirer et permettre au tissu de les remplacer sans épuiser sa réserve de cellules souches.',
+        },
+        'adn': {
+            'phrase': 'Protéger l’ADN.',
+            'texte': 'Chaque fois qu’une cellule se divise, elle recopie son ADN. Une seule erreur peut ainsi se transmettre à des générations de cellules. Nous cherchons à améliorer la réparation de l’ADN tout en empêchant les cellules dangereuses de se multiplier.',
+        },
+        'arteres': {
+            'phrase': 'Rendre leur souplesse à nos artères.',
+            'texte': 'Le sang apporte au cœur l’oxygène dont il a besoin pour battre. Quand les artères se raidissent, chaque battement demande plus d’effort. Nous cherchons à assouplir leurs parois en défaisant certains liens entre les fibres, sans en réduire la solidité.',
+        },
+        'defenses': {
+            'phrase': 'Renouveler nos défenses.',
+            'texte': 'Le sang transporte aussi des cellules qui reconnaissent et détruisent les cellules infectées. Une partie d’entre elles se forme dans le thymus, un petit organe situé derrière le sternum. Il en produit de moins en moins avec l’âge. Nous voulons lui rendre cette capacité.',
+        },
+        'memoire': {
+            'phrase': 'Et nos souvenirs ?',
+            'texte': 'Beaucoup de nos neurones ont notre âge. Les liens qu’ils ont tissés nous permettent de reconnaître une voix après des années de silence. Dans le cerveau, nous voulons renouveler les cellules qui entretiennent ces liens sans effacer ce que nous avons appris.',
+        },
+        'duree': {
+            'phrase': 'Comment saura-t-on si l’on a réussi ?',
+            'texte': 'À cent ans, il faudrait pouvoir monter les mêmes escaliers avec le même souffle qu’à trente ans. Et après une maladie, retrouver ses forces aussi vite. Pour parler de fin du vieillissement, il faudrait que cette capacité à récupérer se maintienne, décennie après décennie.',
+        },
+    },
+    'cri': 'Vivre sans vieillir.',
+    'appel_texte': 'Pouvoir refaire la même promenade dans cent ans, avec la même personne, et se souvenir de la première fois.',
+    'appel_objet': 'Le protocole',
+    'statut': 'ÆTERNAM est un protocole de recherche. Il n’a pas encore été testé chez l’humain.',
+    'suite': 'Où en sommes-nous ?',
 }
 
 # ---------------------------------------------------------------- la recherche
@@ -129,17 +146,51 @@ ACCUEIL = {
 # le blog (/recherches/) reste aux curieux. Chaque étape : (titre, texte, lien, état).
 RECHERCHE = {
     'titre': 'Où nous en sommes — ÆTERNAM',
-    'description': 'La recherche d’ÆTERNAM sur le vieillissement : ce qui est mesuré, ce qui est prêt à financer, ce qui reste à faire.',
+    'description': 'Les cinq actions du protocole ÆTERNAM, les observations qui les motivent et ce qu’il reste à prouver chez l’humain.',
     'h1': 'Où nous en sommes',
     'intro': (
-        'Nous trouverons comment ne plus vieillir. Notre thèse : le vieillissement se joue dans les cellules. Il faut d’abord savoir le ralentir, puis le réparer, plutôt que remplacer des organes usés.',
-        'Le critère commun de nos études est le temps que met le risque de mourir à doubler. Un traitement qui l’allonge ralentit le vieillissement ; un traitement qui décale seulement la courbe le retarde. Chaque chiffre a sa source, chaque calcul peut être refait.',
+        'Notre objectif est de mettre fin au vieillissement. Il faudrait que nos organes gardent leur capacité à fonctionner et à se réparer au fil des décennies. Même si nous y parvenions, une maladie ou un accident pourrait encore nous tuer.',
+        'Nous avons retenu cinq pistes à partir de travaux publiés et de nos calculs. Nous ignorons encore si elles suffiront. Le protocole ÆTERNAM n’a pas été testé chez l’humain. Son efficacité et ses risques restent à établir.',
     ),
     'groupes': (
-        ('mesure', 'Ce que nous avons mesuré', 'Sur des données publiques, souris par souris.', (
-            ('La restriction rajeunit le sang', 'Sur [[cs_mesures]] mesures du sang, [[cs_cand_cal]] changent sous restriction et annoncent la survie à régime égal : plus de globules rouges et de lymphocytes T naïfs, moins de cellules myéloïdes. Elles expliquent le décalage du risque, pas encore sa pente.', '/cellules-du-sang/', 'Mesuré le 21 novembre 2026, plan enregistré avant le calcul'),
-            ('La restriction calorique ralentit le vieillissement', 'Chez [[rs_souris]] souris, 40 % de restriction multiplie le temps de doublement du risque par [[rs_l40]] ([[rs_l40_bas]] à [[rs_l40_haut]]) ; 20 %, par [[rs_l20]]. Le jeûne d’un ou deux jours par semaine ne change pas la pente.', '/restriction/', 'Mesuré le 21 novembre 2026'),
-            ('Les molécules connues retardent, sans ralentir', 'Chez [[rr_souris]] souris, [[rr_efficaces]] traitements allongent la vie. Leur temps de doublement vaut en moyenne [[rr_lambda]] fois celui des témoins, [[rf_lambda]] en tenant compte de la fragilité de chaque souris : aucun ralentissement établi.', '/retarder-ou-ralentir/', 'Mesuré le 20 novembre 2026, contrôlé le 21'),
+        ('protocole', 'Le protocole ÆTERNAM', 'Voici ce que chaque action devrait permettre de faire. Les liens mènent aux travaux d’autres équipes qui éclairent ces questions. Aucune de ces études ne teste ÆTERNAM.', (
+            ('Faire place aux cellules saines',
+             'La sénescence cellulaire est l’un des mécanismes du vieillissement. Elle peut aussi protéger contre un cancer et participer à la réparation. Il faut donc distinguer les cellules qui rendent encore service de celles qui nuisent durablement à leurs voisines, puis vérifier que le tissu retrouve sa fonction.',
+             'https://pubmed.ncbi.nlm.nih.gov/30648461/', 'Sénescence, cancer et réparation · Calcinotto et coll., 2019'),
+            ('Protéger l’ADN sans favoriser un cancer',
+             'Nous voulons aider les cellules à réparer leur ADN. Une erreur déjà copiée peut se retrouver dans toute une famille de cellules. Il faudra vérifier la qualité de la réparation et surveiller dans le temps les familles qui se multiplient au détriment des autres.',
+             'https://pubmed.ncbi.nlm.nih.gov/30337457/', 'Cellules de l’œsophage humain · Martincorena et coll., 2018'),
+            ('Rendre leur souplesse aux artères',
+             'Des liaisons entre les fibres de la paroi peuvent la raidir. La pression du sang change aussi la rigidité mesurée. Si nous parvenons à défaire ces liaisons, il faudra vérifier que la paroi reste solide et que le sang arrive mieux aux tissus.',
+             'https://pubmed.ncbi.nlm.nih.gov/34775788/', 'Rigidité des artères et pression du sang · Étude MESA, 2022'),
+            ('Renouveler les défenses et calmer l’inflammation',
+             'Le thymus forme une partie de nos cellules de défense. Nous voulons préserver cette production. Une autre question se pose après une blessure. Une fois le danger passé, comment aider les défenses à finir leur travail pour que l’inflammation s’arrête ?',
+             'https://pubmed.ncbi.nlm.nih.gov/32251403/', 'Fin de l’inflammation dans la peau humaine · De Maeyer et coll., 2020'),
+            ('Préserver les liens qui portent nos souvenirs',
+             'Dans une grande partie du cerveau, les mêmes neurones nous accompagnent toute la vie. Nous étudions le renouvellement des cellules qui entretiennent leurs connexions. Il faudrait vérifier qu’une personne peut encore apprendre et se rappeler ce qu’elle savait avant.',
+             'https://pubmed.ncbi.nlm.nih.gov/16901981/', 'Renouvellement des neurones du cortex humain · Bhardwaj et coll., 2006'),
+        )),
+        ('recuperation', 'Comment le vérifier ?', 'Pour chaque organe, nous distinguons ce qui se renouvelle, ce que l’organe peut encore faire et ce qu’il récupère après une maladie. Voici ce que les travaux chez l’humain nous apprennent déjà.', (
+            ('Le sang se renouvelle, mais d’où vient-il ?',
+             'Une équipe a reconstitué l’histoire des cellules du sang de dix personnes d’âges différents. Chez les plus de 75 ans de cette étude, 12 à 18 familles de cellules assuraient à elles seules 30 à 60 % de la production. Compter les cellules du sang ne dit donc pas combien de familles contribuent encore à le renouveler.',
+             'https://pubmed.ncbi.nlm.nih.gov/35650442/', 'Origine des cellules du sang · Mitchell et coll., 2022'),
+            ('Que faut-il préserver dans le cœur ?',
+             'Chez l’adulte, moins de 1 % des cellules qui font battre le cœur se renouvellent chaque année, d’après les estimations de cette équipe. Les cellules qui tapissent les vaisseaux du cœur se renouvellent bien plus vite. Une moyenne pour le cœur entier masquerait cette différence.',
+             'https://pubmed.ncbi.nlm.nih.gov/26073943/', 'Renouvellement des cellules du cœur · Bergmann et coll., 2015'),
+            ('Éliminer certaines cellules suffit-il ?',
+             'Un essai chez 60 femmes après la ménopause a évalué une intervention visant les cellules sénescentes. Après vingt semaines, les chercheurs n’ont pas observé de différence nette entre les groupes sur leur mesure principale, un signe de dégradation de l’os. L’effet sur les fractures reste à établir.',
+             'https://pubmed.ncbi.nlm.nih.gov/38956196/', 'Essai sur le renouvellement de l’os · Farr et coll., 2024'),
+            ('Le tissu a-t-il retrouvé sa fonction ?',
+             'Chez 368 personnes diabétiques dont une plaie du pied s’était refermée, la peau laissait parfois encore passer beaucoup d’eau. En seize semaines, 34 des 98 personnes de ce groupe et 45 des 270 autres ont signalé que la plaie s’était rouverte. La mesure seule aurait laissé échapper plus de la moitié des récidives.',
+             'https://pubmed.ncbi.nlm.nih.gov/40445117/', 'Fonction protectrice de la peau · Sen et coll., 2025'),
+            ('La prochaine fois, récupérera-t-on aussi bien ?',
+             'Dans un essai sur des plaies de jambe, traiter plus tôt un problème de circulation dans les veines a accéléré la première guérison. Quand une nouvelle plaie est apparue, les chercheurs n’ont pas pu établir qu’elle guérissait plus vite. Pour étudier la régénération, il faut suivre les deux épisodes.',
+             'https://pubmed.ncbi.nlm.nih.gov/32965493/', 'Suivi d’un essai sur les veines · EVRA, 2020'),
+        )),
+        ('mesure', 'Nos travaux sur la souris', 'Ces études distinctes du protocole portent sur des données publiques. Nous calculons notamment le temps que met le risque de mourir à doubler avec l’âge.', (
+            ('Ce qui change dans le sang des souris', 'Sur [[cs_mesures]] mesures du sang, [[cs_cand_cal]] changent sous restriction et annoncent la survie à régime égal : plus de globules rouges et de lymphocytes T naïfs, moins de cellules myéloïdes. Elles expliquent le décalage du risque, pas encore sa pente.', '/cellules-du-sang/', 'Mesuré le 21 novembre 2026, plan enregistré avant le calcul'),
+            ('Restriction calorique et risque de mourir chez la souris', 'Chez [[rs_souris]] souris, 40 % de restriction multiplie le temps de doublement du risque par [[rs_l40]] ([[rs_l40_bas]] à [[rs_l40_haut]]) ; 20 %, par [[rs_l20]]. Le jeûne d’un ou deux jours par semaine ne change pas la pente.', '/restriction/', 'Mesuré le 21 novembre 2026'),
+            ('Quels traitements allongent la vie des souris ?', 'Chez [[rr_souris]] souris, [[rr_efficaces]] traitements allongent la vie. Leur temps de doublement vaut en moyenne [[rr_lambda]] fois celui des témoins, [[rf_lambda]] en tenant compte de la fragilité de chaque souris : aucun ralentissement établi.', '/retarder-ou-ralentir/', 'Mesuré le 20 novembre 2026, contrôlé le 21'),
         )),
         ('financer', 'Ce qui est prêt et attend un financement', 'Hypothèse écrite avant, effectifs calculés, résultat qui la réfuterait.', (
             ('Mesurer le ralentissement chez l’humain', '[[rs_n_total]] personnes de 40 à 65 ans, trois ans de restriction de 20 % ou de régime habituel. Critère : le rythme du vieillissement lu dans le sang, qui a ralenti de 2 à 3 % en deux ans dans le seul essai publié.', '/restriction/#essai', 'Protocole écrit le 21 novembre 2026'),

@@ -704,11 +704,13 @@ def page(module, chemin: str, titre: str, description: str, contenu: str,
     barre = (f'<header class="barre" id="haut"><nav aria-label="{ui["nav_principale"]}">'
              f'<a class="marque" href="/" aria-label="{ui["accueil_label"]}">Æ</a>'
              + ''.join(navigation) + '\x00</nav></header>\n')
+    # La barre est fixe. Sur l’accueil, viser le début du récit dans la page.
+    haut = 'heros' if 'arrivee' in classes else 'haut'
     pied = ('<footer class="pied-site nuit"><div class="pied-dedans">'
             f'<nav aria-label="{ui["nav_fin"]}">'
             + ''.join(f'<a href="{cible}">{libelle}</a>' for cible, libelle in ui['nav']) +
             f'\x01</nav><p class="pied-licence">{ui["licence_pied"]}</p>'
-            f'<a class="haut-page" href="#haut">{ui["en_haut"]} ' + FLECHE + '</a>'
+            f'<a class="haut-page" href="#{haut}">{ui["en_haut"]} ' + FLECHE + '</a>'
             f'<a class="pied-mot" href="/" aria-label="{ui["accueil_label"]}">ÆTERNAM</a></div></footer>')
     filtres = dessins.FILTRES if 'class="dessin' in contenu else ''
     corps = prefixer(barre + contenu + pied, module.PREFIXE).replace('\x00', langue_barre).replace('\x01', langue_pied)
@@ -859,20 +861,29 @@ def nombres_de_la_recherche() -> dict:
 
 
 def recherche(module):
-    """Où en est la recherche d'ÆTERNAM : la thèse, puis chaque étape avec son état
-    (mesuré, prêt à financer, à faire). Textes : RECHERCHE de site/langues/."""
+    """Les cinq objectifs et leurs sources, puis les travaux propres à ÆTERNAM."""
     r, ui = module.RECHERCHE, module.UI
     nombres = nombres_de_la_recherche()
 
     def garnir(texte: str) -> str:
         return remplir(typo(texte, module), nombres, module, {})
+
+    def entree(titre, texte, lien, etat):
+        titre, etat = titre_html(titre), garnir(etat)
+        # Un article externe documente une observation. Seule sa référence mène à l'étude.
+        if lien.startswith('https://'):
+            etat = f'<a href="{lien}" rel="noreferrer">{etat}</a>'
+        else:
+            titre = f'<a class="lien-article" href="{lien}"><span>{titre}</span>{FLECHE}</a>'
+        return f'''<li class="entree-article">
+<h3>{titre}</h3>
+<p>{garnir(texte)}</p><p class="sujets-article">{etat}</p>
+</li>'''
+
     intro = ''.join(f'<p>{garnir(p)}</p>' for p in r['intro'])
     groupes = []
     for ancre, titre, texte, etapes in r['groupes']:
-        entrees = ''.join(f'''<li class="entree-article">
-<h3><a class="lien-article" href="{lien}"><span>{titre_html(t)}</span>{FLECHE}</a></h3>
-<p>{garnir(x)}</p><p class="sujets-article">{garnir(etat)}</p>
-</li>''' for t, x, lien, etat in etapes)
+        entrees = ''.join(entree(*etape) for etape in etapes)
         groupes.append(f'''<section id="{ancre}" class="theme-recherche">
 <div class="entete-theme"><h2>{titre_html(titre)}</h2>
 <p class="description-theme">{garnir(texte)}</p></div>
@@ -916,7 +927,7 @@ def sujets(module):
     return page(module, '/sujets/', ui['sujets_titre'], ui['description_site'], contenu, 'article index-blog', False)
 
 
-# Le dessin au trait de chaque thème (site/dessins.py), le même sur l'accueil et en tête de sa page.
+# Le dessin au trait en tête de chaque page de thème (site/dessins.py).
 DESSINS_SUJETS = {'vieillissement': dessins.vieillir, 'relativite': dessins.relativite, 'vision': dessins.vision, 'memoire': dessins.memoire,
                   'reve-temps': dessins.reve, 'bci': dessins.montage,
                   'simulation': lambda: dessins.simulation(bits_quantiques())}
@@ -949,22 +960,14 @@ def a_propos(module):
 
 
 # ------------------------------------------------------------------ l'accueil
-def accueil(module, signes) -> str:
-    """La page d'atterrissage : la question, cinq temps et leurs schémas, l'expérience à financer
-    et l'appel. Le blog n'y figure pas : il est à /recherches/."""
+def accueil(module) -> str:
+    """Le protocole, en mots et en dessins. Les mesures restent sur /recherche/."""
     a = module.ACCUEIL
-    # Les marqueurs de nombres viennent des études d'ÆTERNAM.
-    nombres = nombres_de_la_recherche()
-
-    def garnir(x):
-        if isinstance(x, str):
-            return remplir(typo(x, module), nombres, module, {})
-        if isinstance(x, dict):
-            return {cle: garnir(v) for cle, v in x.items()}
-        if isinstance(x, (tuple, list)):
-            return tuple(garnir(v) for v in x)
-        return x
-    textes = garnir(dict(a))
+    textes = {cle: typo(valeur, module) for cle, valeur in a.items() if cle != 'temps'}
+    textes['temps'] = {
+        scene: {cle: typo(texte, module) for cle, texte in passage.items()}
+        for scene, passage in a['temps'].items()
+    }
     contact = None
     if CONTACT:
         objet = urllib.parse.quote('ÆTERNAM — ' + a['appel_objet'])
@@ -1143,6 +1146,12 @@ def redirections() -> str:
 
 
 # ------------------------------------------------------------------ la construction
+def references_recherche(module) -> list:
+    """Les rubriques et leurs liens dans l'ordre de lecture de la page Recherche."""
+    return [(ancre, [lien for _, _, lien, _ in entrees])
+            for ancre, _, _, entrees in module.RECHERCHE['groupes']]
+
+
 def preparer(modules: dict) -> None:
     """Charge les résultats de chaque étude, une fois, et vérifie les textes de chaque langue :
     formules sûres, thème connu, chaque marqueur a sa valeur, la traduction garde la structure du français."""
@@ -1162,9 +1171,17 @@ def preparer(modules: dict) -> None:
             inconnus = {m for m in inconnus if not m.startswith('figure_')}
             if inconnus:
                 raise SystemExit(f"{code} {etude['chemin']} : marqueurs sans valeur : {sorted(inconnus)}")
+        # Le dessin, le récit et les références doivent garder les mêmes cinq piliers.
+        sources = references_recherche(module)
+        if len(module.UI['dessins']['piliers']) != 5 or len(dict(sources).get('protocole', [])) != 5:
+            raise SystemExit(f"{code} : cinq piliers attendus à l’accueil et dans la recherche")
         if module is fr:
             continue
         # Une traduction ne change ni les marqueurs, ni les balises, ni les formules (site/langues/verifier_traduction.py).
+        if sources != references_recherche(fr):
+            raise SystemExit(f"{code} : la recherche doit conserver les rubriques et les liens du français, dans le même ordre")
+        if list(module.ACCUEIL['temps']) != list(fr.ACCUEIL['temps']):
+            raise SystemExit(f"{code} : l’accueil doit présenter les mêmes scènes que le français, dans le même ordre")
         if list(module.SUJETS) != list(fr.SUJETS):
             raise SystemExit(f'{code} : SUJETS doit avoir les mêmes thèmes que le français, dans le même ordre')
         erreurs = []
@@ -1194,7 +1211,7 @@ def construire_edition(module, signes) -> None:
     dessins.LIBELLES = module.UI['dessins']
     racine = PUBLIC / module.PREFIXE.strip('/')
     racine.mkdir(parents=True, exist_ok=True)
-    ecrire_page(racine, '/', accueil(module, signes))
+    ecrire_page(racine, '/', accueil(module))
     for chemin, contenu in (('/recherche/', recherche(module)), ('/recherches/', recherches(module, signes)),
                             ('/sujets/', sujets(module)),
                             ('/a-propos/', a_propos(module)), ('/ecrire/', ecrire(module, signes))):

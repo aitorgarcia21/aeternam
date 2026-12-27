@@ -17,8 +17,7 @@ MOIS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August'
         'September', 'October', 'November', 'December')
 
 UI = {
-    'description_site': 'Can we live forever? What we measure of aging, what remains to be found, and a blog for the curious: '
-                        'memory, the brain, vision, dreams, time and simulation.',
+    'description_site': 'Can we live without dying? At ÆTERNAM, our goal is to preserve our memories and the body’s ability to repair itself at any age.',
     'introuvable': 'Page not found.',
     'retour_accueil': 'Back to the home page',
     # Navigation: the pill at the top, repeated in the footer.
@@ -32,7 +31,7 @@ UI = {
     'ecrit_en': {'fr': 'in French', 'en': 'in English'},
     'licence_pied': ('Texts, figures and results are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. '
                      'Code is licensed under <a href="https://github.com/aitorgarcia21/aeternam/blob/main/LICENSE-CODE" rel="noopener">MIT</a>. '
-                     '<a href="https://github.com/aitorgarcia21/aeternam" rel="noopener">Everything is public.</a>'),
+                     '<a href="https://github.com/aitorgarcia21/aeternam" rel="noopener">Code and published studies</a>'),
     'adresse_licence': 'https://creativecommons.org/licenses/by/4.0/',
     # Articles
     'dans_article': 'In this article',
@@ -71,16 +70,9 @@ UI = {
     # The line drawings (site/dessins.py): what each one shows, for those who cannot see it.
     'dessins': {
         'vieillir': 'Two lines: the risk of dying, rising faster and faster with age, and a line that stays flat.',
-        'pente_age': 'age', 'pente_risque': 'risk of dying',
         'vieillir_risque': 'risk of dying', 'vieillir_sans': 'without aging',
-        'scene': 'Diagram: the risk of dying rises faster and faster with age; without that rise, it would stay flat, as in hydra; a cell and what gets damaged in it; the biological age of cells going back down early in the embryo, and four factors that bring an adult cell back down; delaying pushes the curve back, slowing softens its slope; two drops of blood, one younger; two blood draws per mouse, at 16 and 28 months, the last still unknown in those that eat less; the same blood test in mice and in humans.',
-        'humain_souris': 'mouse', 'humain_humain': 'human', 'humain_mesure': 'same blood test',
-        'scene_dix': '10 years', 'scene_plat': 'without the rise',
-        'cellule_adn': 'DNA', 'cellule_proteines': 'proteins', 'cellule_mito': 'mitochondrion',
-        'embryon_age': 'biological age of cells', 'embryon_temps': 'time', 'embryon_zero': 'reset', 'embryon_facteurs': 'four factors',
-        'scene_humain': 'human', 'scene_hydre': 'hydra', 'scene_retarder': 'delay', 'scene_ralentir': 'slow down',
-        'sang_volonte': 'fed freely', 'sang_restriction': 'eats less', 'sang_naif': 'naive T', 'sang_memoire': 'memory T',
-        'exp_mois': '{} months',
+        'piliers': ('Cells', 'DNA', 'Arteries', 'Defenses', 'Memory'),
+        'reserve': ('Red blood cells', 'Stem cells'),
         'relativite': 'A black hole ringed by its disk, two bent rays of light and two clocks: the closer one ticks more slowly.',
         'vision': 'An eye whose pupil is a grid of dots; some light up and draw the letter E.',
         'memoire': 'A network of neurons; five of them, in gold, fire again together.',
@@ -92,34 +84,60 @@ UI = {
 }
 
 # ---------------------------------------------------------------- the home page
-# One subject, immortality, then an open research blog. The subject is asked as a question,
-# never stated as a description of the site, and no small label sits above a heading.
+# Each key in “temps” selects the drawing that accompanies that part of the story.
 ACCUEIL = {
-    'titre_page': 'ÆTERNAM — can we live forever?',
-    'description': 'Can we live forever? Aging plays out in our cells. Our measurements, mouse by mouse: the known molecules delay aging, caloric restriction slows it. The experiment that remains to be funded: knowing whether it slows the aging of cells.',
-    'question': 'Can we live forever?',
+    'titre_page': 'ÆTERNAM — Can we live without dying?',
+    'description': 'Can we live without dying? ÆTERNAM is exploring five ways to work toward an end to aging, preserve our memories and keep our organs able to repair themselves at any age.',
+    'question': 'Can we live without dying?',
     'defiler': 'Scroll',
-    # Five steps, one per screen, each with its diagram (scene in site/dessins.py): the risk curve
-    # climbs, hydra stays flat, delaying pushes the curve back, slowing softens its slope, the
-    # blood of restricted mice stays younger. One sentence, then what proves it.
-    'recit_label': 'What is known',
-    'temps': (
-        {'phrase': 'Aging is a risk of dying that rises faster and faster.', 'texte': 'In adults, it doubles <a href="https://doi.org/10.1126/science.2392680" rel="noopener">about every 8 years</a>.'},
-        {'phrase': 'Without that rise, we would live for millennia.', 'texte': 'At age 10, the risk of dying is about <a href="https://www.ssa.gov/oact/STATS/table4c6.html" rel="noopener">1 in 10,000 per year</a>. If it stayed at that level for life, one person in two would live more than 5,000 years.'},
-        {'phrase': 'It is not a law of nature.', 'texte': 'Among 2,256 hydra followed for eight years in the laboratory, the risk of dying <a href="https://doi.org/10.1073/pnas.1521002112" rel="noopener">did not rise with age</a>.'},
-        {'phrase': 'Aging plays out in our cells.', 'texte': 'Most of the <a href="https://doi.org/10.1016/j.cell.2022.11.001" rel="noopener">twelve hallmarks of aging</a> play out inside cells: DNA gets damaged there, and mitochondria, which provide energy, weaken.'},
-        {'phrase': 'And a cell can grow young again.', 'texte': 'A baby is born young to parents who no longer are: early in every embryo, <a href="https://doi.org/10.1126/sciadv.abg6082" rel="noopener">the biological age of cells goes back down</a>.'},
-        {'phrase': 'Four factors redo what the embryo does.', 'texte': 'They <a href="https://doi.org/10.1016/j.cell.2006.07.024" rel="noopener">take an adult cell back to the embryonic state</a>, and three of them have <a href="https://doi.org/10.1038/s41586-020-2975-4" rel="noopener">restored sight to old mice</a>; pushed too far, <a href="https://doi.org/10.1038/nature12586" rel="noopener">they cause tumors</a>.'},
-        {'phrase': 'In mice, treatments that extend life delay aging without slowing it.', 'texte': 'Across [[rr_souris]] mice, the [[rr_efficaces]] treatments of this kind push the curve back, but <a href="/retarder-ou-ralentir/">none softens its slope</a> in an established way.'},
-        {'phrase': 'Eating less slows aging.', 'texte': 'In [[rs_souris]] mice, eating 40% less <a href="/restriction/">multiplies by [[rs_l40]]</a> the time it takes the risk to double. In humans, two years of eating less slowed by 2 to 3% <a href="https://doi.org/10.1038/s43587-022-00357-y" rel="noopener">a pace of aging read in the blood</a>.'},
-        {'phrase': 'In mice that eat less, the blood stays younger.', 'texte': 'With age, naive T lymphocytes, white blood cells that have never yet been used, give way to memory T lymphocytes. In these mice, <a href="/cellules-du-sang/">naive cells remain more numerous</a>.'},
-        {'phrase': 'Two blood draws per mouse will tell whether their blood ages more slowly.', 'texte': 'About [[cs_r_cd8m_n90]] mice, measured at 16 and then 28 months: in those that eat less, will memory T lymphocytes take the place of naive ones more slowly? <a href="/cellules-du-sang/#rythme">The protocol</a> writes in advance what would prove us wrong.'},
-        {'phrase': 'If their blood ages more slowly, we will know what to copy.', 'texte': 'It will remain to obtain this effect without dieting, and the same blood test will check it in humans. This is the experiment to fund.'},
-    ),
-    # The call, last step of the scene: the cry, then what we ask; the address follows.
-    'cri': 'We will find a way.',
-    'appel_texte': 'What we find will belong to everyone. To fund this experiment or challenge our calculations, write to us.',
-    'appel_objet': 'Contact',
+    'recit_label': 'The ÆTERNAM protocol',
+    'temps': {
+        'coeur': {
+            'phrase': 'An end to aging.',
+            'texte': 'A heart that could beat for two hundred years wouldn’t be enough. Our lungs would still have to supply oxygen to our blood, our kidneys to filter it and our brains to hold on to our memories. How could we keep all our organs working for that long?',
+        },
+        'reserve': {
+            'phrase': 'Our blood renews itself. What about our heart?',
+            'texte': 'In a few months, we replace most of our red blood cells. Many of the cells that make our hearts beat stay with us for decades. Our bodies need to replace some cells and repair others in place.',
+        },
+        'senescence': {
+            'phrase': 'The cells that repair us age too.',
+            'texte': 'Deep inside our bones, stem cells make new blood cells and replenish their own reserves. Over the years, damage builds up even in these stem cells. That’s one reason damage can start to build up faster than the body can repair it.',
+        },
+        'ensemble': {
+            'phrase': 'One protocol, five goals.',
+            'texte': 'For an organ to recover, we need to protect its cells, their DNA, its blood supply and our immune defenses. The brain raises one more question. How can we repair it without losing our memories? The ÆTERNAM protocol brings these five goals together.',
+        },
+        'cellules': {
+            'phrase': 'Make room for healthy cells.',
+            'texte': 'Cellular senescence can protect us from cancer by keeping a damaged cell from dividing. Some of these cells eventually harm their neighbors. We want to remove those cells and help the tissue replace them without exhausting its supply of stem cells.',
+        },
+        'adn': {
+            'phrase': 'Protect our DNA.',
+            'texte': 'Each time a cell divides, it copies its DNA. A single error can pass down through generations of cells. We’re looking for ways to improve DNA repair while keeping dangerous cells from multiplying.',
+        },
+        'arteres': {
+            'phrase': 'Restore flexibility to our arteries.',
+            'texte': 'The cells that keep our hearts beating need oxygen from the blood. When arteries stiffen, the heart has to work harder to keep blood flowing. We’re studying how to loosen the bonds between fibers in artery walls while keeping those walls strong.',
+        },
+        'defenses': {
+            'phrase': 'Renew our immune defenses.',
+            'texte': 'Blood also carries cells that recognize and destroy infected cells. Some of them mature in the thymus, a small organ behind the breastbone. It produces fewer of these cells as we age. We want to restore that capacity.',
+        },
+        'memoire': {
+            'phrase': 'And our memories?',
+            'texte': 'Many of our nerve cells are as old as we are. The connections they’ve made let us recognize a voice we haven’t heard in years. Our goal is to renew the cells that look after those connections while preserving what we’ve learned.',
+        },
+        'duree': {
+            'phrase': 'How would we know?',
+            'texte': 'Imagine climbing the same stairs at a hundred as easily as you did at thirty, or regaining your strength just as quickly after an illness. To say we had stopped aging, we would need to see that ability to recover hold steady, decade after decade.',
+        },
+    },
+    'cri': 'Live without aging.',
+    'appel_texte': 'To take the same walk a hundred years from now, with the same person, and remember the very first time.',
+    'appel_objet': 'The protocol',
+    'statut': 'ÆTERNAM is a research protocol. It has yet to be tested in humans.',
+    'suite': 'Where do we stand?',
 }
 
 # ---------------------------------------------------------------- the research
@@ -127,17 +145,51 @@ ACCUEIL = {
 # Same structure as the French. Each step: (title, text, link, status).
 RECHERCHE = {
     'titre': 'Where we stand — ÆTERNAM',
-    'description': 'ÆTERNAM’s research on aging: what is measured, what is ready to be funded, what remains to be done.',
+    'description': 'The five goals of the ÆTERNAM protocol, the observations behind them and what we still need to demonstrate in humans.',
     'h1': 'Where we stand',
     'intro': (
-        'We will find how to stop aging. Our thesis: aging plays out in the cells. We must first learn to slow it, then to repair it, rather than replace worn-out organs.',
-        'The common criterion of our studies is the time the risk of dying takes to double. A treatment that lengthens it slows aging; a treatment that only shifts the curve delays it. Every number has a source, every calculation can be rerun.',
+        'Our goal is to end aging. Our organs would have to keep working and repairing themselves, decade after decade. Even if we succeeded, an illness or an accident could still kill us.',
+        'Published studies and our calculations led us to five approaches. Whether they would be enough remains an open question. The ÆTERNAM protocol has yet to be tested in humans. Its benefits and risks are unknown.',
     ),
     'groupes': (
-        ('mesure', 'What we have measured', 'On public data, mouse by mouse.', (
-            ('Restriction keeps the blood young', 'Of [[cs_mesures]] blood measures, [[cs_cand_cal]] change under restriction and predict survival within each diet: more red cells and naive T cells, fewer myeloid cells. They explain the shift of the risk, not yet its slope.', '/cellules-du-sang/', 'Measured on November 21, 2026, plan recorded before the calculation'),
-            ('Caloric restriction slows aging', 'In [[rs_souris]] mice, 40% restriction multiplies the doubling time of the risk by [[rs_l40]] ([[rs_l40_bas]] to [[rs_l40_haut]]); 20%, by [[rs_l20]]. Fasting one or two days a week does not change the slope.', '/restriction/', 'Measured on November 21, 2026'),
-            ('The known molecules delay, without slowing', 'In [[rr_souris]] mice, [[rr_efficaces]] treatments extend life. Their doubling time averages [[rr_lambda]] times that of controls, [[rf_lambda]] when each mouse’s frailty is taken into account: no slowing established.', '/retarder-ou-ralentir/', 'Measured on November 20, 2026, checked on the 21st'),
+        ('protocole', 'The ÆTERNAM protocol', 'Here is what we want each part of the protocol to achieve. The links lead to studies by other teams that shed light on these questions. None of these studies tested ÆTERNAM.', (
+            ('Make room for healthy cells',
+             'Cellular senescence is one of the processes involved in aging. It can also help prevent cancer and contribute to repair. We need to distinguish cells that still help from those that cause lasting harm to their neighbors, then check whether the tissue recovers its function.',
+             'https://pubmed.ncbi.nlm.nih.gov/30648461/', 'Senescence, cancer and repair · Calcinotto et al., 2019'),
+            ('Protect DNA without promoting cancer',
+             'We want to help cells repair their DNA. Once copied, a mistake can spread through a whole family of cells. We need to check the accuracy of repair and track any families of cells that grow at the expense of others.',
+             'https://pubmed.ncbi.nlm.nih.gov/30337457/', 'Cells in the human esophagus · Martincorena et al., 2018'),
+            ('Restore flexibility to our arteries',
+             'Links between fibers in an artery wall can stiffen it. Blood pressure also affects how stiff it appears. If we can undo those links, we will need to check that the wall stays strong and that tissues receive a better blood supply.',
+             'https://pubmed.ncbi.nlm.nih.gov/34775788/', 'Arterial stiffness and blood pressure · MESA study, 2022'),
+            ('Renew our defenses and let inflammation subside',
+             'The thymus produces some of our immune cells. We want to preserve that ability. An injury raises another question. Once the danger has passed, how can we help our defenses finish their work so that inflammation subsides?',
+             'https://pubmed.ncbi.nlm.nih.gov/32251403/', 'How inflammation subsides in human skin · De Maeyer et al., 2020'),
+            ('Preserve the connections behind our memories',
+             'In much of the brain, the same nerve cells stay with us throughout our lives. We are studying the renewal of cells that maintain their connections. We would need to show that people can still learn new things and remember what they knew before.',
+             'https://pubmed.ncbi.nlm.nih.gov/16901981/', 'Nerve cell turnover in the human cortex · Bhardwaj et al., 2006'),
+        )),
+        ('recuperation', 'How will we know?', 'For each organ, we want to know which cells it replaces, how well it works and what it can recover after illness. Here is what studies in humans have taught us so far.', (
+            ('What keeps our blood supply going?',
+             'Researchers traced the origins of blood cells in ten people of different ages. In those over 75, just 12 to 18 families of cells accounted for 30 to 60% of blood production. A blood count alone cannot tell us how many families still contribute.',
+             'https://pubmed.ncbi.nlm.nih.gov/35650442/', 'The origins of blood cells · Mitchell et al., 2022'),
+            ('What do we need to preserve in the heart?',
+             'These researchers estimated that adults replace less than 1% of the cells that make the heart beat each year. The cells lining blood vessels in the heart turn over much faster. An average for the whole heart would hide that difference.',
+             'https://pubmed.ncbi.nlm.nih.gov/26073943/', 'Cell turnover in the heart · Bergmann et al., 2015'),
+            ('Is clearing some cells enough?',
+             'A trial in 60 postmenopausal women tested an intervention targeting senescent cells. At twenty weeks the researchers found no clear difference between groups on their main measure, a marker of bone breakdown. The effect on fractures remains unknown.',
+             'https://pubmed.ncbi.nlm.nih.gov/38956196/', 'Trial on bone turnover · Farr et al., 2024'),
+            ('Has the tissue regained its function?',
+             'In a study of 368 people with diabetes whose foot ulcers had closed, some still lost a lot of water through the skin at that spot. Over sixteen weeks, 34 of the 98 in that group reported that the ulcer reopened, as did 45 of the other 270. That measure alone would have missed more than half of all recurrences.',
+             'https://pubmed.ncbi.nlm.nih.gov/40445117/', 'Skin barrier function · Sen et al., 2025'),
+            ('Will we recover as well the next time?',
+             'In a trial of people with leg ulcers, treating a problem with blood flow in the veins earlier helped the first ulcer heal faster. When new ulcers appeared, the researchers could not establish that they healed faster. Studying regeneration requires following both episodes.',
+             'https://pubmed.ncbi.nlm.nih.gov/32965493/', 'Follow-up of a trial on vein treatment · EVRA, 2020'),
+        )),
+        ('mesure', 'Our studies in mice', 'These separate studies use public data. One measure we calculate is how long it takes for the risk of death to double with age.', (
+            ('How the blood of mice changes', 'Of [[cs_mesures]] blood measures, [[cs_cand_cal]] change under restriction and predict survival within each diet: more red cells and naive T cells, fewer myeloid cells. They explain the shift of the risk, not yet its slope.', '/cellules-du-sang/', 'Measured on November 21, 2026, plan recorded before the calculation'),
+            ('Calorie restriction and the risk of death in mice', 'In [[rs_souris]] mice, 40% restriction multiplies the doubling time of the risk by [[rs_l40]] ([[rs_l40_bas]] to [[rs_l40_haut]]); 20%, by [[rs_l20]]. Fasting one or two days a week does not change the slope.', '/restriction/', 'Measured on November 21, 2026'),
+            ('Which treatments extend life in mice?', 'In [[rr_souris]] mice, [[rr_efficaces]] treatments extend life. Their doubling time averages [[rr_lambda]] times that of controls, [[rf_lambda]] when each mouse’s frailty is taken into account: no slowing established.', '/retarder-ou-ralentir/', 'Measured on November 20, 2026, checked on the 21st'),
         )),
         ('financer', 'What is ready and awaits funding', 'Hypothesis written beforehand, sample sizes calculated, the result that would refute it.', (
             ('Measure the slowing in humans', '[[rs_n_total]] people aged 40 to 65, three years of 20% restriction or of their usual diet. Criterion: the pace of aging read in the blood, which slowed by 2 to 3% over two years in the only published trial.', '/restriction/#essai', 'Protocol written on November 21, 2026'),
